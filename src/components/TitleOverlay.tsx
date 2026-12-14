@@ -82,7 +82,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
       className="animate-overlay-fade absolute inset-0 z-20 h-full overflow-hidden pointer-events-auto"
       style={{
         background:
-          'radial-gradient(circle at 50% 44%, rgba(9, 9, 11, 0.48) 0%, rgba(9, 9, 11, 0.9) 74%)',
+          'radial-gradient(circle at 50% 44%, rgba(11, 7, 23, 0.45) 0%, rgba(8, 5, 18, 0.92) 74%)',
       }}
     >
       <div className="h-full w-full flex flex-col justify-between gap-2 sm:gap-4 [@media(max-height:520px)]:gap-1.5 pl-[max(14px,env(safe-area-inset-left))] pr-[max(14px,env(safe-area-inset-right))] sm:px-7 pt-[max(10px,env(safe-area-inset-top))] pb-[max(10px,env(safe-area-inset-bottom))]">
@@ -95,9 +95,9 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
               </span>
             )}
             {bestScore > 0 && <span aria-hidden="true">·</span>}
-            <span>
-              Shards <span className="font-mono font-bold text-sky-300 ml-1">{credits}</span>
-            </span>
+              <span>
+                Shards <span className="font-mono font-bold text-teal-300 ml-1">{credits}</span>
+              </span>
             {onWatchAdForCredits && (
               <button
                 type="button"
@@ -137,7 +137,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
               }}
               aria-label="Audio settings"
               title="Audio Settings"
-              className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-zinc-700/80 bg-[#11131c]/90 text-zinc-200 transition-colors hover:border-sky-500/60 hover:bg-[#1a1e2c] hover:text-white focus-visible:outline-2 focus-visible:outline-blue-500 cursor-pointer shrink-0"
+              className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-violet-900/60 bg-[#140d26]/90 text-zinc-200 transition-colors hover:border-fuchsia-400/60 hover:bg-[#1d1236] hover:text-white focus-visible:outline-2 focus-visible:outline-fuchsia-500 cursor-pointer shrink-0"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="4" y1="21" x2="4" y2="14" />
@@ -161,7 +161,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
               }}
               aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
               title={muted ? 'Unmute (M)' : 'Mute (M)'}
-              className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-zinc-700/80 bg-[#11131c]/90 text-zinc-200 transition-colors hover:border-zinc-500 hover:bg-[#1a1e2c] focus-visible:outline-2 focus-visible:outline-blue-500 cursor-pointer shrink-0"
+              className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-violet-900/60 bg-[#140d26]/90 text-zinc-200 transition-colors hover:border-fuchsia-400/60 hover:bg-[#1d1236] focus-visible:outline-2 focus-visible:outline-fuchsia-500 cursor-pointer shrink-0"
             >
               {muted ? (
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -184,26 +184,26 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
         <div className="flex-1 min-h-0 flex flex-col items-center justify-center text-center w-full max-w-[700px] mx-auto">
           <svg
             viewBox="0 0 460 116"
-            className="animate-hero-float w-full max-w-[205px] sm:max-w-[310px] lg:max-w-[360px] [@media(max-height:700px)]:max-w-[195px] [@media(max-height:500px)]:max-w-[160px] h-auto mb-1.5 sm:mb-2.5 [@media(max-height:500px)]:mb-1 drop-shadow-[0_6px_22px_rgba(37,99,235,0.28)] shrink-0"
+            className="animate-hero-float w-full max-w-[205px] sm:max-w-[310px] lg:max-w-[360px] [@media(max-height:700px)]:max-w-[195px] [@media(max-height:500px)]:max-w-[160px] h-auto mb-1.5 sm:mb-2.5 [@media(max-height:500px)]:mb-1 drop-shadow-[0_6px_24px_rgba(192,38,211,0.36)] shrink-0"
             role="img"
             aria-label="Neon Pulse"
           >
             <g transform="translate(46, 58)">
               <polygon
                 points="0,-32 32,0 0,32 -32,0"
-                fill="#0d1326"
-                stroke="#38bdf8"
+                fill="#170b2e"
+                stroke="#e879f9"
                 strokeWidth="2.5"
               />
               <polygon
                 points="0,-21 21,0 0,21 -21,0"
-                fill="#2563EB"
-                stroke="#93c5fd"
+                fill="#c026d3"
+                stroke="#f5d0fe"
                 strokeWidth="2"
               />
-              <polygon points="8,0 -5,-7 -2,0 -5,7" fill="#eff6ff" />
+              <polygon points="8,0 -5,-7 -2,0 -5,7" fill="#fdf4ff" />
               <circle cx="-38" cy="0" r="2.5" fill="#f43f5e" />
-              <circle cx="38" cy="0" r="2.5" fill="#38bdf8" />
+              <circle cx="38" cy="0" r="2.5" fill="#2dd4bf" />
             </g>
 
             <text
@@ -220,7 +220,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
             <text
               x="258"
               y="63"
-              fill="#60a5fa"
+              fill="#e879f9"
               fontFamily="Outfit, system-ui, sans-serif"
               fontWeight="800"
               fontSize="52"
@@ -229,9 +229,9 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
               PULSE
             </text>
 
-            <line x1="100" y1="80" x2="294" y2="80" stroke="#2563EB" strokeWidth="2.5" />
-            <line x1="304" y1="80" x2="364" y2="80" stroke="#38bdf8" strokeWidth="2.5" />
-            <line x1="374" y1="80" x2="418" y2="80" stroke="#f43f5e" strokeWidth="2.5" />
+            <line x1="100" y1="80" x2="294" y2="80" stroke="#9333ea" strokeWidth="2.5" />
+            <line x1="304" y1="80" x2="364" y2="80" stroke="#e879f9" strokeWidth="2.5" />
+            <line x1="374" y1="80" x2="418" y2="80" stroke="#2dd4bf" strokeWidth="2.5" />
           </svg>
 
           <p className="text-[11px] sm:text-[13px] text-zinc-300 max-w-[300px] sm:max-w-md mb-3 sm:mb-4 [@media(max-height:700px)]:mb-2 [@media(max-height:520px)]:hidden leading-snug hud-text-shadow shrink-0">
@@ -246,7 +246,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
               e.currentTarget.blur();
               onStart();
             }}
-            className="cta-sheen relative overflow-hidden w-full max-w-[240px] sm:w-auto sm:max-w-none inline-flex items-center justify-center gap-2.5 min-h-[44px] sm:min-h-[48px] [@media(max-height:500px)]:min-h-[38px] px-8 sm:px-12 py-2 sm:py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-sm sm:text-base tracking-wide shadow-[0_12px_32px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 hover:bg-[#1d4ed8] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer shrink-0"
+            className="cta-sheen relative overflow-hidden w-full max-w-[240px] sm:w-auto sm:max-w-none inline-flex items-center justify-center gap-2.5 min-h-[44px] sm:min-h-[48px] [@media(max-height:500px)]:min-h-[38px] px-8 sm:px-12 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#9333ea] to-[#db2777] text-white font-bold text-sm sm:text-base tracking-wide shadow-[0_12px_34px_rgba(217,70,239,0.48),inset_0_1px_0_rgba(255,255,255,0.24)] transition-transform duration-150 hover:from-[#7e22ce] hover:to-[#be185d] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer shrink-0"
           >
             <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-current" aria-hidden="true">
               <polygon points="6,4 20,12 6,20" />
@@ -267,15 +267,15 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
                 e.currentTarget.blur();
                 onOpenCustomizer();
               }}
-              className="group flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-xl border border-zinc-700/80 border-t-zinc-600/80 bg-[#121622]/94 px-2 sm:px-3 py-2 [@media(max-height:500px)]:py-1.5 min-h-[58px] sm:min-h-[54px] [@media(max-height:500px)]:min-h-[46px] text-center sm:text-left transition-all duration-150 hover:border-sky-500/60 hover:bg-[#171c2b] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 cursor-pointer"
+              className="group flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-xl border border-violet-900/55 border-t-fuchsia-700/45 bg-[#150d28]/94 px-2 sm:px-3 py-2 [@media(max-height:500px)]:py-1.5 min-h-[58px] sm:min-h-[54px] [@media(max-height:500px)]:min-h-[46px] text-center sm:text-left transition-all duration-150 hover:border-teal-400/60 hover:bg-[#1d1236] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-400 cursor-pointer"
             >
-              <div className="flex h-7 w-7 sm:h-8 sm:w-8 [@media(max-height:500px)]:h-6 [@media(max-height:500px)]:w-6 shrink-0 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-950/25">
+              <div className="flex h-7 w-7 sm:h-8 sm:w-8 [@media(max-height:500px)]:h-6 [@media(max-height:500px)]:w-6 shrink-0 items-center justify-center rounded-lg border border-teal-500/35 bg-teal-950/25">
                 <PickupSpriteIcon id="powerup_nova" size={20} />
               </div>
               <div className="min-w-0 w-full sm:flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-1">
                   <span className="text-xs font-bold text-white whitespace-nowrap">Shop</span>
-                  <span className="font-mono text-[10px] font-semibold text-sky-300 tabular-nums whitespace-nowrap">
+                  <span className="font-mono text-[10px] font-semibold text-teal-300 tabular-nums whitespace-nowrap">
                     {totalUpgradeLevels}/{maxUpgradeLevels} Lv
                   </span>
                 </div>
@@ -283,7 +283,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
                   {armedBoostCount > 0 ? (
                     <span className="text-emerald-300 font-medium">{armedBoostCount} Boost Armed</span>
                   ) : canAffordAnyUpgrade ? (
-                    <span className="text-sky-300 font-medium">Upgrade Ready</span>
+                    <span className="text-teal-300 font-medium">Upgrade Ready</span>
                   ) : (
                     'Upgrades & Boosts'
                   )}
@@ -299,16 +299,16 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
                 e.currentTarget.blur();
                 onOpenHangar();
               }}
-              className="group flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-xl border border-zinc-700/80 border-t-zinc-600/80 bg-[#121622]/94 px-2 sm:px-3 py-2 [@media(max-height:500px)]:py-1.5 min-h-[58px] sm:min-h-[54px] [@media(max-height:500px)]:min-h-[46px] text-center sm:text-left transition-all duration-150 hover:border-violet-400/60 hover:bg-[#171c2b] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 cursor-pointer"
+              className="group flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-xl border border-violet-900/55 border-t-fuchsia-700/45 bg-[#150d28]/94 px-2 sm:px-3 py-2 [@media(max-height:500px)]:py-1.5 min-h-[58px] sm:min-h-[54px] [@media(max-height:500px)]:min-h-[46px] text-center sm:text-left transition-all duration-150 hover:border-fuchsia-400/60 hover:bg-[#1d1236] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-400 cursor-pointer"
             >
-              <div className="flex h-7 w-7 sm:h-8 sm:w-8 [@media(max-height:500px)]:h-6 [@media(max-height:500px)]:w-6 shrink-0 flex-col items-center justify-center rounded-lg border border-violet-500/30 bg-[#0b0d14] overflow-hidden">
+              <div className="flex h-7 w-7 sm:h-8 sm:w-8 [@media(max-height:500px)]:h-6 [@media(max-height:500px)]:w-6 shrink-0 flex-col items-center justify-center rounded-lg border border-fuchsia-500/35 bg-[#0c0718] overflow-hidden">
                 <ShipSpriteIcon skinId={activeSkin.id} size={18} />
                 <TrailSpriteIcon trailId={activeTrail.id} width={22} height={5} />
               </div>
               <div className="min-w-0 w-full sm:flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-1">
                   <span className="text-xs font-bold text-white whitespace-nowrap">Skins</span>
-                  <span className="font-mono text-[10px] font-semibold text-violet-300 tabular-nums whitespace-nowrap">
+                  <span className="font-mono text-[10px] font-semibold text-fuchsia-300 tabular-nums whitespace-nowrap">
                     {totalUnlockedCosmetics}/{totalCosmetics}
                   </span>
                 </div>
@@ -329,9 +329,9 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
                 e.currentTarget.blur();
                 onOpenCodex();
               }}
-              className="group flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-xl border border-zinc-700/80 border-t-zinc-600/80 bg-[#121622]/94 px-2 sm:px-3 py-2 [@media(max-height:500px)]:py-1.5 min-h-[58px] sm:min-h-[54px] [@media(max-height:500px)]:min-h-[46px] text-center sm:text-left transition-all duration-150 hover:border-rose-400/60 hover:bg-[#171c2b] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 cursor-pointer"
+              className="group flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-xl border border-violet-900/55 border-t-fuchsia-700/45 bg-[#150d28]/94 px-2 sm:px-3 py-2 [@media(max-height:500px)]:py-1.5 min-h-[58px] sm:min-h-[54px] [@media(max-height:500px)]:min-h-[46px] text-center sm:text-left transition-all duration-150 hover:border-rose-400/60 hover:bg-[#1d1236] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-400 cursor-pointer"
             >
-              <div className="flex h-7 w-7 sm:h-8 sm:w-8 [@media(max-height:500px)]:h-6 [@media(max-height:500px)]:w-6 shrink-0 items-center justify-center rounded-lg border border-rose-500/30 bg-[#0b0d14]">
+              <div className="flex h-7 w-7 sm:h-8 sm:w-8 [@media(max-height:500px)]:h-6 [@media(max-height:500px)]:w-6 shrink-0 items-center justify-center rounded-lg border border-rose-500/35 bg-[#0c0718]">
                 <BossPreviewCanvas overlordId={nextOverlord.def.id} size={22} />
               </div>
               <div className="min-w-0 w-full sm:flex-1">

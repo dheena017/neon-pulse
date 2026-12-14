@@ -36,12 +36,12 @@ interface PowerUpVisualPalette {
 
 const POWERUP_PALETTES: Record<PowerUpElementId, PowerUpVisualPalette> = {
   powerup_shield: {
-    primary: '#38bdf8',
-    bright: '#bae6fd',
-    bgTop: '#0c2742',
-    bgBot: '#071322',
-    auraRgba: 'rgba(56, 189, 248, 0.24)',
-    ringStroke: '#7dd3fc',
+    primary: '#2dd4bf',
+    bright: '#99f6e4',
+    bgTop: '#082f2d',
+    bgBot: '#041818',
+    auraRgba: 'rgba(45, 212, 191, 0.24)',
+    ringStroke: '#5eead4',
   },
   powerup_slowmo: {
     primary: '#a855f7',
@@ -97,13 +97,13 @@ export function drawProceduralPickupIcon(
 
   if (id === 'orb' || id === 'gold_orb') {
     const isGold = id === 'gold_orb';
-    const outerColor = isGold ? '#f59e0b' : '#0284c7';
-    const midColor = isGold ? '#facc15' : '#38bdf8';
-    const rimColor = isGold ? '#fef08a' : '#bae6fd';
+    const outerColor = isGold ? '#f59e0b' : '#0d9488';
+    const midColor = isGold ? '#facc15' : '#2dd4bf';
+    const rimColor = isGold ? '#fef08a' : '#99f6e4';
 
     const halo = ctx.createRadialGradient(c, c, r * 0.1, c, c, r * 1.32);
-    halo.addColorStop(0, isGold ? 'rgba(250, 204, 21, 0.45)' : 'rgba(56, 189, 248, 0.42)');
-    halo.addColorStop(1, 'rgba(9, 11, 20, 0)');
+    halo.addColorStop(0, isGold ? 'rgba(250, 204, 21, 0.45)' : 'rgba(45, 212, 191, 0.44)');
+    halo.addColorStop(1, 'rgba(8, 5, 18, 0)');
     ctx.fillStyle = halo;
     ctx.beginPath();
     ctx.arc(c, c, r * 1.32, 0, Math.PI * 2);
@@ -271,14 +271,14 @@ export function drawOrb(ctx: CanvasRenderingContext2D, e: Entity, time: number):
 
   ctx.beginPath();
   ctx.arc(0, 0, r * 1.68, 0, Math.PI * 2);
-  ctx.fillStyle = isGold ? 'rgba(251, 191, 36, 0.2)' : 'rgba(56, 189, 248, 0.16)';
+  ctx.fillStyle = isGold ? 'rgba(251, 191, 36, 0.2)' : 'rgba(45, 212, 191, 0.18)';
   ctx.fill();
 
   ctx.save();
   ctx.rotate(time * (isGold ? 2.6 : 1.7) + e.id);
   ctx.beginPath();
   ctx.arc(0, 0, r * 1.24, 0, Math.PI * 1.45);
-  ctx.strokeStyle = isGold ? 'rgba(254, 240, 138, 0.62)' : 'rgba(125, 211, 252, 0.48)';
+  ctx.strokeStyle = isGold ? 'rgba(254, 240, 138, 0.62)' : 'rgba(94, 234, 212, 0.52)';
   ctx.lineWidth = 1.4;
   ctx.lineCap = 'round';
   ctx.stroke();
@@ -321,9 +321,9 @@ export function drawOrb(ctx: CanvasRenderingContext2D, e: Entity, time: number):
     else ctx.lineTo(px, py);
   }
   ctx.closePath();
-  ctx.fillStyle = isGold ? 'rgba(251, 191, 36, 0.92)' : 'rgba(56, 189, 248, 0.92)';
+  ctx.fillStyle = isGold ? 'rgba(251, 191, 36, 0.92)' : 'rgba(45, 212, 191, 0.92)';
   ctx.fill();
-  ctx.strokeStyle = isGold ? '#fef08a' : '#bae6fd';
+  ctx.strokeStyle = isGold ? '#fef08a' : '#99f6e4';
   ctx.lineWidth = 1.8;
   ctx.stroke();
 

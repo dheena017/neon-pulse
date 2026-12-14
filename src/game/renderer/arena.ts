@@ -27,6 +27,7 @@ import {
 } from '../elements';
 import { SimulationState } from '../engine/types';
 import { getChapterVisualTheme } from '../pantheon';
+import { GAME_THEME } from '../theme';
 
 /**
  * Composes and draws a full frame of all Neon Pulse elements in deterministic layer order.
@@ -50,7 +51,7 @@ export function renderArena(
     const shake = sim.trauma * sim.trauma * 18;
     const ox = Math.sin(nowMs * 0.09) * shake;
     const oy = Math.cos(nowMs * 0.11) * shake;
-    ctx.fillStyle = '#09090b';
+    ctx.fillStyle = GAME_THEME.bgBase;
     ctx.fillRect(0, 0, arenaW, arenaH);
     ctx.translate(ox, oy);
   }
@@ -59,7 +60,7 @@ export function renderArena(
   if (bg) {
     ctx.drawImage(bg, 0, 0);
   } else {
-    ctx.fillStyle = '#090b12';
+    ctx.fillStyle = GAME_THEME.bgBase;
     ctx.fillRect(0, 0, arenaW, arenaH);
   }
 
@@ -75,8 +76,10 @@ export function renderArena(
 
   if (sim.activePowerUps.slowMoTimer > 0 && sim.phase === 'playing') {
     const fade = Math.min(1, sim.activePowerUps.slowMoTimer / 0.8);
-    ctx.fillStyle = `rgba(6, 182, 212, ${0.075 * fade})`;
+    ctx.fillStyle = GAME_THEME.slowMoTintRgba;
+    ctx.globalAlpha = fade;
     ctx.fillRect(12, 12, arenaW - 24, arenaH - 24);
+    ctx.globalAlpha = 1;
   }
 
   drawPersistentHighScoreLine(ctx, sim, time);

@@ -49,41 +49,41 @@ const UPGRADE_BLURBS: Record<UpgradeId, string> = {
 const UpgradeIcon: React.FC<{ id: UpgradeId }> = ({ id }) => {
   if (id === 'speed') {
     return (
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-fuchsia-500/40 bg-gradient-to-b from-fuchsia-950/55 to-[#101320] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-fuchsia-500/40 bg-gradient-to-b from-fuchsia-950/55 to-[#130a24] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         <PickupSpriteIcon id="powerup_nova" size={22} />
       </div>
     );
   }
   if (id === 'shield') {
     return (
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-500/40 bg-gradient-to-b from-sky-950/55 to-[#101320] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-teal-500/40 bg-gradient-to-b from-teal-950/55 to-[#130a24] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         <PickupSpriteIcon id="powerup_shield" size={22} />
       </div>
     );
   }
   if (id === 'dash') {
     return (
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-violet-500/40 bg-gradient-to-b from-violet-950/55 to-[#101320] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-violet-500/40 bg-gradient-to-b from-violet-950/55 to-[#130a24] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         <PickupSpriteIcon id="powerup_slowmo" size={22} />
       </div>
     );
   }
   if (id === 'overclock') {
     return (
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-500/40 bg-gradient-to-b from-amber-950/55 to-[#101320] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-500/40 bg-gradient-to-b from-amber-950/55 to-[#130a24] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         <PickupSpriteIcon id="powerup_multiplier" size={22} />
       </div>
     );
   }
   if (id === 'greed') {
     return (
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-400/45 bg-gradient-to-b from-amber-950/50 to-[#101320] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-400/45 bg-gradient-to-b from-amber-950/50 to-[#130a24] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         <PickupSpriteIcon id="gold_orb" size={22} />
       </div>
     );
   }
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-500/40 bg-gradient-to-b from-cyan-950/55 to-[#101320] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-500/40 bg-gradient-to-b from-cyan-950/55 to-[#130a24] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
       <PickupSpriteIcon id="powerup_magnet" size={22} />
     </div>
   );
@@ -167,14 +167,14 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
 
   return (
     <div
-      className="animate-overlay-fade fixed inset-0 z-30 flex flex-col items-center justify-center p-2.5 sm:p-4 bg-[#06080f]/86 backdrop-blur-md"
+      className="animate-overlay-fade fixed inset-0 z-30 flex flex-col items-center justify-center p-2.5 sm:p-4 bg-[#06040e]/86 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="customizer-modal-title"
     >
-      <div className="animate-modal-enter flex flex-col w-full max-w-[900px] max-h-[95dvh] rounded-2xl border border-zinc-800/90 bg-gradient-to-b from-[#121624] to-[#0b0e17] shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)] overflow-hidden">
+      <div className="animate-modal-enter flex flex-col w-full max-w-[900px] max-h-[95dvh] rounded-2xl border border-fuchsia-950/70 bg-gradient-to-b from-[#170f2b] to-[#0b0717] shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)] overflow-hidden">
         {/* Unified Top Header Bar */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-zinc-800/90 bg-[#101421]/95">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-fuchsia-950/60 bg-[#130c24]/95">
           <div className="flex items-center gap-2 min-w-0">
             <h2
               id="customizer-modal-title"
@@ -182,7 +182,7 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
             >
               Upgrades &amp; Supply Shop
             </h2>
-            <span className="font-mono text-[11px] font-semibold text-sky-300/95 tabular-nums shrink-0">
+            <span className="font-mono text-[11px] font-semibold text-fuchsia-300/95 tabular-nums shrink-0">
               {totalLevels}/{maxTotalLevels} Lv
             </span>
           </div>
@@ -196,7 +196,7 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
                   e.currentTarget.blur();
                   onSwitchToHangar();
                 }}
-                className="min-h-[32px] rounded-lg border border-zinc-700/80 bg-[#141827] px-2.5 py-1 text-xs font-semibold text-zinc-200 transition-colors hover:border-violet-400/60 hover:text-white disabled:opacity-45 whitespace-nowrap cursor-pointer"
+                className="min-h-[32px] rounded-lg border border-violet-900/55 bg-[#18102d] px-2.5 py-1 text-xs font-semibold text-zinc-200 transition-colors hover:border-fuchsia-400/60 hover:text-white disabled:opacity-45 whitespace-nowrap cursor-pointer"
               >
                 Skins
               </button>
@@ -219,7 +219,7 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
                 className={`min-h-[32px] rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors disabled:opacity-45 whitespace-nowrap cursor-pointer tabular-nums ${
                   confirmRefund
                     ? 'border-amber-400/75 bg-amber-950/45 text-amber-200 hover:bg-amber-900/55'
-                    : 'border-zinc-700/80 bg-[#141827] text-zinc-300 hover:border-amber-400/50 hover:text-amber-200'
+                    : 'border-violet-900/55 bg-[#18102d] text-zinc-300 hover:border-amber-400/50 hover:text-amber-200'
                 }`}
               >
                 {confirmRefund ? `Confirm +${investedShards}` : 'Refund'}
@@ -242,11 +242,11 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
               +{REWARDED_AD_CREDITS_BONUS} Shards
             </button>
 
-            <div className="flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#0b0e18] px-2.5 py-1 min-h-[32px]">
+            <div className="flex items-center gap-1.5 rounded-lg border border-violet-900/50 bg-[#0b0716] px-2.5 py-1 min-h-[32px]">
               <PickupSpriteIcon id="orb" size={16} />
               <span
                 data-testid="customizer-credits"
-                className="font-mono text-xs sm:text-sm font-bold text-sky-300 tabular-nums"
+                className="font-mono text-xs sm:text-sm font-bold text-teal-300 tabular-nums"
               >
                 {progression.credits}
               </span>
@@ -260,7 +260,7 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
                 onClose();
               }}
               aria-label="Done, close upgrades shop"
-              className="min-h-[32px] rounded-lg bg-[#2563EB] px-3.5 py-1 text-xs font-bold text-white shadow-[0_4px_14px_rgba(37,99,235,0.35)] transition-colors hover:bg-[#1d4ed8] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="min-h-[32px] rounded-lg bg-gradient-to-r from-[#9333ea] to-[#db2777] px-3.5 py-1 text-xs font-bold text-white shadow-[0_4px_14px_rgba(217,70,239,0.4)] transition-colors hover:from-[#7e22ce] hover:to-[#be185d] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Done
             </button>
@@ -273,10 +273,10 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
           data-testid="shop-panel-upgrades"
         >
           {/* Compact Combined Launch Stats Bar */}
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 rounded-xl border border-zinc-800/80 bg-[#0d111b] px-3 py-2 font-mono text-[11px] tabular-nums">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 rounded-xl border border-violet-900/45 bg-[#0f091e] px-3 py-2 font-mono text-[11px] tabular-nums">
             <div className="flex items-center justify-between gap-1 text-zinc-400">
               <span>Speed</span>
-              <span className="font-bold text-sky-300">{speedPct}%</span>
+              <span className="font-bold text-fuchsia-300">{speedPct}%</span>
             </div>
             <div className="flex items-center justify-between gap-1 text-zinc-400">
               <span>Shields</span>
@@ -315,8 +315,8 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
                   data-testid={`upgrade-card-${upg.id}`}
                   className={`flex flex-col justify-between gap-2 rounded-xl border p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors ${
                     canAfford
-                      ? 'border-sky-500/45 bg-gradient-to-b from-[#172034] to-[#111522] hover:border-sky-400/70'
-                      : 'border-zinc-800/90 bg-gradient-to-b from-[#161b2a] to-[#111521] hover:border-zinc-700'
+                      ? 'border-fuchsia-500/45 bg-gradient-to-b from-[#23143c] to-[#130b24] hover:border-fuchsia-400/75'
+                      : 'border-violet-900/45 bg-gradient-to-b from-[#1b1233] to-[#110b22] hover:border-violet-700/60'
                   }`}
                 >
                   <div className="min-w-0">
@@ -329,7 +329,7 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
                           </h3>
                           <span
                             data-testid={`upgrade-level-${upg.id}`}
-                            className="font-mono text-[10px] font-semibold text-sky-300 tabular-nums shrink-0"
+                            className="font-mono text-[10px] font-semibold text-teal-300 tabular-nums shrink-0"
                           >
                             Lv.{level}/{upg.maxLevel}
                           </span>
@@ -348,15 +348,15 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
                             className={`h-1.5 w-2.5 rounded-sm transition-colors ${
                               idx < level
                                 ? upg.id === 'shield'
-                                  ? 'bg-emerald-400'
+                                  ? 'bg-teal-400'
                                   : upg.id === 'magnet'
                                     ? 'bg-cyan-400'
                                     : upg.id === 'dash'
                                       ? 'bg-violet-400'
                                       : upg.id === 'overclock' || upg.id === 'greed'
                                         ? 'bg-amber-400'
-                                        : 'bg-sky-400'
-                                : 'bg-zinc-800 border border-zinc-700/75'
+                                        : 'bg-fuchsia-400'
+                                : 'bg-[#0c0718] border border-violet-900/60'
                             }`}
                           />
                         ))}
@@ -375,12 +375,12 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
                       e.currentTarget.blur();
                       onPurchaseUpgrade(upg.id);
                     }}
-                    className={`w-full min-h-[32px] rounded-lg px-3 py-1 text-xs font-bold transition-all focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap tabular-nums ${
+                    className={`w-full min-h-[32px] rounded-lg px-3 py-1 text-xs font-bold transition-all focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap tabular-nums ${
                       isMaxed
                         ? 'border border-emerald-500/40 bg-emerald-950/35 text-emerald-300 cursor-default'
                         : canAfford
-                          ? 'bg-[#2563EB] text-white shadow-[0_4px_14px_rgba(37,99,235,0.35)] hover:bg-[#1d4ed8] active:scale-[0.98] cursor-pointer'
-                          : 'border border-zinc-800 bg-[#0d111b] text-zinc-500 cursor-not-allowed'
+                          ? 'bg-gradient-to-r from-[#9333ea] to-[#db2777] text-white shadow-[0_4px_14px_rgba(217,70,239,0.38)] hover:from-[#7e22ce] hover:to-[#be185d] active:scale-[0.98] cursor-pointer'
+                          : 'border border-violet-900/40 bg-[#0d0819] text-zinc-500 cursor-not-allowed'
                     }`}
                   >
                     {isMaxed ? 'Max Level' : `Upgrade · ${cost}`}
@@ -391,13 +391,13 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
           </div>
 
           {/* Next-Run Tactical Ad & Shard Boosts */}
-          <div className="pt-1 border-t border-zinc-800/80">
+          <div className="pt-1 border-t border-violet-900/45">
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
               <div className="flex items-baseline gap-2">
                 <h3 className="text-[11px] font-bold uppercase tracking-wider text-zinc-200">
                   Next-Run Tactical Boosts
                 </h3>
-                <span className="font-mono text-[10px] text-violet-300 tabular-nums">
+                <span className="font-mono text-[10px] text-fuchsia-300 tabular-nums">
                   {armedCount}/{RUN_BOOST_CATALOG.length} Armed
                 </span>
               </div>
@@ -417,7 +417,7 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
                     className={`flex flex-col justify-between gap-2 rounded-xl border p-2.5 transition-colors ${
                       isArmed
                         ? 'border-emerald-500/50 bg-emerald-950/20'
-                        : 'border-zinc-800/90 bg-[#121625]'
+                        : 'border-violet-900/45 bg-[#150d28]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -470,8 +470,8 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
                             }}
                             className={`min-h-[32px] rounded-lg px-2 py-1 text-[11px] font-bold transition-colors whitespace-nowrap tabular-nums ${
                               canAfford
-                                ? 'border border-sky-500/50 bg-sky-950/40 text-sky-200 hover:bg-sky-900/55 cursor-pointer'
-                                : 'border border-zinc-800 bg-[#0d111b] text-zinc-500 cursor-not-allowed'
+                                ? 'border border-teal-500/50 bg-teal-950/40 text-teal-200 hover:bg-teal-900/55 cursor-pointer'
+                                : 'border border-violet-900/40 bg-[#0d0819] text-zinc-500 cursor-not-allowed'
                             }`}
                           >
                             {boost.cost} Shards

@@ -3,16 +3,16 @@ import { TrailColorId, TrailColorPreset } from './types';
 export const TRAIL_COLORS: readonly TrailColorPreset[] = [
   {
     id: 'cobalt',
-    name: 'Cobalt',
-    displayName: 'Cobalt Blue',
+    name: 'Prism',
+    displayName: 'Prism Indigo',
     synergyTitle: '+15% Combo Window',
     synergyDescription: 'Extends combo chain decay window by 15%.',
     synergy: { comboDurationMult: 1.15 },
     price: 0,
-    swatch: '#3b82f6',
-    rgb: [59, 130, 246],
-    dashRgb: [125, 211, 252],
-    ringHex: '#93c5fd',
+    swatch: '#818cf8',
+    rgb: [129, 140, 248],
+    dashRgb: [94, 234, 212],
+    ringHex: '#a5b4fc',
   },
   {
     id: 'cyan',

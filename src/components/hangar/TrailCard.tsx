@@ -36,12 +36,12 @@ export const TrailCard: React.FC<TrailCardProps> = ({
               boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)',
             }
       }
-      className={`group relative flex flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border px-2 py-1.5 min-h-[76px] text-center transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-blue-400 cursor-pointer ${
+      className={`group relative flex flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border px-2 py-1.5 min-h-[76px] text-center transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-fuchsia-400 cursor-pointer ${
         equipped
-          ? 'border-sky-400/90 bg-gradient-to-b from-[#17233a] to-[#101828] text-white'
+          ? 'border-fuchsia-400/90 bg-gradient-to-b from-[#2b1448] to-[#160b29] text-white'
           : previewing
-            ? 'border-violet-400/90 bg-gradient-to-b from-[#211c3a] to-[#141224] text-white'
-            : 'border-zinc-800/90 bg-gradient-to-b from-[#161a28] to-[#111420] text-zinc-300 hover:border-zinc-600 hover:from-[#1a1f30] hover:text-white'
+            ? 'border-teal-400/90 bg-gradient-to-b from-[#172838] to-[#111226] text-white'
+            : 'border-violet-900/45 bg-gradient-to-b from-[#1b1233] to-[#110b22] text-zinc-300 hover:border-fuchsia-700/60 hover:from-[#22163f] hover:text-white'
       }`}
     >
       <div
@@ -51,7 +51,7 @@ export const TrailCard: React.FC<TrailCardProps> = ({
       />
 
       {equipped && (
-        <span aria-hidden="true" className="absolute top-1.5 right-1.5 text-sky-400">
+        <span aria-hidden="true" className="absolute top-1.5 right-1.5 text-fuchsia-300">
           <CheckIcon className="h-3.5 w-3.5" />
         </span>
       )}
@@ -72,7 +72,7 @@ export const TrailCard: React.FC<TrailCardProps> = ({
         {trail.name}
       </span>
 
-      <span className="relative z-10 text-[10px] text-violet-300/95 leading-[1.15]">
+      <span className="relative z-10 text-[10px] text-fuchsia-300/95 leading-[1.15]">
         {trail.synergyTitle}
       </span>
 

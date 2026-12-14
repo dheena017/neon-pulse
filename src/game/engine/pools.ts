@@ -107,7 +107,7 @@ export function createParticlePool(): Particle[] {
       life: 0,
       maxLife: 0.4,
       size: 3,
-      color: '#38bdf8',
+      color: '#2dd4bf',
     });
   }
   return pool;
@@ -124,7 +124,7 @@ export function createPopupPool(): ScorePopup[] {
       life: 0,
       maxLife: 0.75,
       text: '',
-      color: '#38bdf8',
+      color: '#2dd4bf',
     });
   }
   return pool;
@@ -141,7 +141,7 @@ export function createRingPool(): ShockwaveRing[] {
       maxRadius: 120,
       life: 0,
       maxLife: 0.4,
-      color: '#38bdf8',
+      color: '#2dd4bf',
       lineWidth: 2,
     });
   }
@@ -195,7 +195,7 @@ export function createEmptyBoss(): BossState {
       radius: BOSS_CORE_RADIUS,
       maxRadius: 430,
       speed: 240,
-      color: '#38bdf8',
+      color: '#2dd4bf',
       hitPlayer: false,
     },
     gravityMode: 'none',
@@ -444,7 +444,7 @@ export function triggerPlayerDamageOrShield(
     rings: [{ x: p.x, y: p.y, maxRadius: 220, color: '#f43f5e', life: 0.48, lineWidth: 3.5 }],
     particles: [
       { x: p.x, y: p.y, count: 28, color: '#f43f5e', minSpeed: 120, maxSpeed: 420, minSize: 2.5, maxSize: 6, life: 0.58 },
-      { x: p.x, y: p.y, count: 16, color: '#93c5fd', minSpeed: 90, maxSpeed: 320, minSize: 2, maxSize: 4.5, life: 0.48 },
+      { x: p.x, y: p.y, count: 16, color: '#f0abfc', minSpeed: 90, maxSpeed: 320, minSize: 2, maxSize: 4.5, life: 0.48 },
     ],
   });
   return true;

@@ -131,7 +131,7 @@ export function spawnPulseZone(
   sim.pulseZone.charge = 0;
   sim.pulseZone.timeLeft = ZONE_DURATION;
   sim.pulseZone.maxTime = ZONE_DURATION;
-  emitRing(sim, zx, zy, ZONE_RADIUS * 1.5, '#38bdf8', 0.45, 2);
+  emitRing(sim, zx, zy, ZONE_RADIUS * 1.5, '#2dd4bf', 0.45, 2);
 }
 
 export function spawnPowerUp(
@@ -651,6 +651,6 @@ export function advanceWave(sim: SimulationState, events: SimEvents, nextWave: n
     sim.waveTimeLeft = dur;
     sim.spawnTimer = Math.min(sim.spawnTimer, 0.32);
     events.waveAdvanced = nextWave;
-    emitRing(sim, sim.arenaW / 2, sim.arenaH / 2, 420, '#60a5fa', 0.65, 2.5);
+    emitRing(sim, sim.arenaW / 2, sim.arenaH / 2, 420, '#e879f9', 0.65, 2.5);
   }
 }

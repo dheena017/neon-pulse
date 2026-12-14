@@ -97,7 +97,7 @@ export function drawProceduralShipHull(
     ctx.lineTo(-r * 1.04, r * 0.38);
     ctx.lineTo(-r * 0.36, -r * 0.36);
     ctx.closePath();
-    ctx.fillStyle = fillMetallic(-r * 1.12, r * 0.78, '#0f172a', skin.dashFill);
+    ctx.fillStyle = fillMetallic(-r * 1.12, r * 0.78, '#240b36', skin.dashFill);
     ctx.fill();
     ctx.lineWidth = Math.max(1.5, r * 0.09);
     ctx.strokeStyle = stroke;
@@ -120,7 +120,7 @@ export function drawProceduralShipHull(
     ctx.lineTo(0, r * 0.18);
     ctx.lineTo(-r * 0.24, -r * 0.18);
     ctx.closePath();
-    ctx.fillStyle = '#091124';
+    ctx.fillStyle = '#120826';
     ctx.fill();
     ctx.strokeStyle = stroke;
     ctx.lineWidth = Math.max(1, r * 0.06);

@@ -42,7 +42,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
 
   return (
     <div
-      className="animate-overlay-fade fixed inset-0 z-30 flex flex-col items-center justify-center gap-2 p-2.5 sm:p-4 bg-[#06080f]/86 backdrop-blur-md overflow-hidden"
+      className="animate-overlay-fade fixed inset-0 z-30 flex flex-col items-center justify-center gap-2 p-2.5 sm:p-4 bg-[#06040e]/86 backdrop-blur-md overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="gameover-modal-title"
@@ -52,7 +52,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
           showBanner
             ? 'max-h-[calc(94dvh-108px)] [@media(max-height:480px)]:max-h-[calc(94dvh-64px)]'
             : 'max-h-[94dvh]'
-        } overflow-y-auto custom-scrollbar rounded-2xl border border-zinc-800/90 bg-gradient-to-b from-[#121624] to-[#0b0e17] p-3.5 sm:p-4 [@media(max-height:480px)]:p-3 shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)] text-center`}
+        } overflow-y-auto custom-scrollbar rounded-2xl border border-fuchsia-950/70 bg-gradient-to-b from-[#170f2b] to-[#0b0717] p-3.5 sm:p-4 [@media(max-height:480px)]:p-3 shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)] text-center`}
       >
         <div className="flex items-center justify-center gap-2">
           <h2 id="gameover-modal-title" className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
@@ -66,14 +66,14 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
         </div>
 
         {/* Frozen Run Snapshot Metrics */}
-        <div className="mt-2.5 grid grid-cols-3 gap-2 border-y border-zinc-800/90 py-2">
+        <div className="mt-2.5 grid grid-cols-3 gap-2 border-y border-violet-900/45 py-2">
           <div className="flex flex-col">
             <span className="text-[10px] font-medium uppercase tracking-wider text-zinc-400">
               Score
             </span>
             <span
               data-testid="gameover-score"
-              className="font-mono text-lg sm:text-xl font-bold text-sky-300 tabular-nums mt-0.5"
+              className="font-mono text-lg sm:text-xl font-bold text-teal-300 tabular-nums mt-0.5"
             >
               {summary.score}
             </span>
@@ -109,7 +109,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
             </span>
           )}
           {summary.creditsEarned > 0 && (
-            <span className="text-sky-300 font-semibold">· +{summary.creditsEarned} Shards</span>
+            <span className="text-teal-300 font-semibold">· +{summary.creditsEarned} Shards</span>
           )}
         </p>
 
@@ -193,7 +193,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
               e.currentTarget.blur();
               onPlayAgain();
             }}
-            className="w-full min-h-[40px] rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#1d4ed8] focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+            className="w-full min-h-[40px] rounded-xl bg-gradient-to-r from-[#9333ea] to-[#db2777] px-4 py-2 text-sm font-bold text-white shadow-[0_6px_20px_rgba(217,70,239,0.4)] transition-colors hover:from-[#7e22ce] hover:to-[#be185d] focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
           >
             {armedBoostCount > 0 ? `Play Again (${armedBoostCount} Boost${armedBoostCount > 1 ? 's' : ''})` : 'Play Again'}
           </button>
@@ -206,7 +206,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
                 e.currentTarget.blur();
                 onOpenShop();
               }}
-              className="min-h-[36px] rounded-xl border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:border-zinc-500 hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="min-h-[36px] rounded-xl border border-violet-900/50 bg-[#140d26] px-2.5 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:border-teal-400/55 hover:bg-[#1c1234] focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Shop
             </button>
@@ -218,7 +218,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
                 e.currentTarget.blur();
                 onOpenHangar();
               }}
-              className="min-h-[36px] rounded-xl border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-violet-200 transition-colors hover:border-violet-400/60 hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="min-h-[36px] rounded-xl border border-violet-900/50 bg-[#140d26] px-2.5 py-1.5 text-xs font-semibold text-fuchsia-200 transition-colors hover:border-fuchsia-400/60 hover:bg-[#1c1234] focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Skins
             </button>
@@ -229,7 +229,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
                 e.currentTarget.blur();
                 onTitle();
               }}
-              className="min-h-[36px] rounded-xl border border-zinc-800 px-2.5 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-zinc-700 hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="min-h-[36px] rounded-xl border border-violet-900/40 px-2.5 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-fuchsia-800/60 hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Home
             </button>

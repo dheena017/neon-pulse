@@ -66,7 +66,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           }}
           aria-label="Audio settings"
           title="Audio Settings"
-          className={`pointer-events-auto relative items-center justify-center rounded-lg border border-zinc-800 bg-[#11131b] text-zinc-200 transition-colors hover:border-sky-500/60 hover:bg-[#181c28] hover:text-white focus-visible:outline-2 focus-visible:outline-blue-500 cursor-pointer ${
+          className={`pointer-events-auto relative items-center justify-center rounded-lg border border-violet-900/55 bg-[#140d26] text-zinc-200 transition-colors hover:border-fuchsia-400/60 hover:bg-[#1d1236] hover:text-white focus-visible:outline-2 focus-visible:outline-fuchsia-500 cursor-pointer ${
             isLandscapeFloating ? 'hidden min-[560px]:flex h-9 w-9' : 'flex h-10 w-10'
           }`}
         >
@@ -92,7 +92,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         }}
         aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
         title={muted ? 'Unmute (M)' : 'Mute (M)'}
-        className={`pointer-events-auto relative flex items-center justify-center rounded-lg border border-zinc-800 bg-[#11131b] text-zinc-200 transition-colors hover:border-zinc-600 hover:bg-[#181c28] hover:text-white focus-visible:outline-2 focus-visible:outline-blue-500 cursor-pointer ${
+        className={`pointer-events-auto relative flex items-center justify-center rounded-lg border border-violet-900/55 bg-[#140d26] text-zinc-200 transition-colors hover:border-fuchsia-400/50 hover:bg-[#1d1236] hover:text-white focus-visible:outline-2 focus-visible:outline-fuchsia-500 cursor-pointer ${
           isLandscapeFloating ? 'h-9 w-9' : 'h-10 w-10'
         }`}
       >
@@ -144,7 +144,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         }}
         aria-label="Pause game"
         title="Pause (P)"
-        className={`pointer-events-auto relative flex items-center justify-center rounded-lg border border-zinc-800 bg-[#11131b] text-zinc-200 transition-colors hover:border-zinc-600 hover:bg-[#181c28] hover:text-white focus-visible:outline-2 focus-visible:outline-blue-500 cursor-pointer ${
+        className={`pointer-events-auto relative flex items-center justify-center rounded-lg border border-violet-900/55 bg-[#140d26] text-zinc-200 transition-colors hover:border-fuchsia-400/50 hover:bg-[#1d1236] hover:text-white focus-visible:outline-2 focus-visible:outline-fuchsia-500 cursor-pointer ${
           isLandscapeFloating ? 'h-9 w-9' : 'h-10 w-10'
         }`}
       >
@@ -208,7 +208,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         </span>
         <span
           className={`font-mono text-[10px] font-bold tabular-nums ${
-            isDashReady ? 'text-sky-300' : 'text-zinc-400'
+            isDashReady ? 'text-teal-300' : 'text-zinc-400'
           }`}
         >
           {isDashReady ? 'READY' : `${hud.dashCooldown.toFixed(1)}s`}
@@ -217,7 +217,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
       <div className="w-full h-1 rounded-full bg-zinc-800 overflow-hidden" aria-hidden="true">
         <div
           className={`h-full origin-left transition-transform duration-100 ${
-            isDashReady ? 'bg-sky-400' : 'bg-sky-500/65'
+            isDashReady ? 'bg-teal-400' : 'bg-teal-500/65'
           }`}
           style={{ transform: `scaleX(${dashReadyRatio})` }}
         />
@@ -239,7 +239,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         <span className="text-[10px] font-semibold tracking-wider text-zinc-500 uppercase">
           Combo
         </span>
-        <span className="font-mono text-xs font-bold text-sky-300 tabular-nums">
+        <span className="font-mono text-xs font-bold text-fuchsia-300 tabular-nums">
           x{hud.combo}
         </span>
       </div>
@@ -247,7 +247,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         className={`h-1 rounded-full bg-zinc-800 overflow-hidden ${isPortrait ? 'w-12' : 'w-full'}`}
       >
         <div
-          className="h-full bg-sky-400 origin-left transition-transform duration-100"
+          className="h-full bg-fuchsia-400 origin-left transition-transform duration-100"
           style={{ transform: `scaleX(${Math.max(0.02, hud.comboRatio)})` }}
         />
       </div>
@@ -268,16 +268,16 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           <PickupSpriteIcon id="powerup_shield" size={16} />
           <div className="flex flex-col justify-center gap-1 min-w-[58px]">
             <div className="flex items-baseline justify-between gap-1.5 leading-none">
-              <span className="text-[10px] font-semibold text-sky-200 uppercase tracking-wider">
+              <span className="text-[10px] font-semibold text-teal-200 uppercase tracking-wider">
                 Shield
               </span>
-              <span className="font-mono text-[10px] font-bold text-sky-300 tabular-nums">
+              <span className="font-mono text-[10px] font-bold text-teal-300 tabular-nums">
                 {shieldTimer.toFixed(1)}s
               </span>
             </div>
             <div className="w-full h-1 rounded-full bg-zinc-800 overflow-hidden">
               <div
-                className="h-full bg-sky-400 origin-left transition-transform duration-100"
+                className="h-full bg-teal-400 origin-left transition-transform duration-100"
                 style={{
                   transform: `scaleX(${Math.max(0.02, Math.min(1, shieldTimer / Math.max(SHIELD_DURATION, shieldTimer)))})`,
                 }}
@@ -376,8 +376,8 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         isDesktopHeader
           ? 'gap-3.5 lg:gap-4.5'
           : isPortrait
-            ? 'gap-3 px-3 py-1.5 rounded-lg bg-[#11131b] border border-zinc-800/80'
-            : 'gap-3 px-3 py-1.5 rounded-lg bg-[#09090b]/88 border border-zinc-800/80 backdrop-blur-sm'
+            ? 'gap-3 px-3 py-1.5 rounded-lg bg-[#140d26] border border-violet-900/55'
+            : 'gap-3 px-3 py-1.5 rounded-lg bg-[#080512]/88 border border-violet-900/55 backdrop-blur-sm'
       }`}
     >
       {/* Score */}
@@ -443,14 +443,14 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         <div className="flex items-center gap-2">
           <span
             data-testid="hud-wave"
-            className="font-mono text-base font-bold leading-none text-sky-400 tabular-nums"
+            className="font-mono text-base font-bold leading-none text-fuchsia-300 tabular-nums"
           >
             {hud.wave}
           </span>
           {(!isPortrait || isRichPortrait) && !hud.boss.active && (
             <div className="hidden sm:block w-11 h-1 rounded-full bg-zinc-800 overflow-hidden" aria-hidden="true">
               <div
-                className="h-full bg-sky-400/85 origin-left transition-transform duration-150"
+                className="h-full bg-gradient-to-r from-fuchsia-400 to-teal-300 origin-left transition-transform duration-150"
                 style={{ transform: `scaleX(${waveProgressRatio})` }}
               />
             </div>
@@ -495,7 +495,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
   const bossBar = hud.boss.active ? (
     <div
       data-testid="hud-boss-bar"
-      className={`flex flex-col justify-center rounded-lg border bg-[#11131b]/95 ${
+      className={`flex flex-col justify-center rounded-lg border bg-[#140d26]/95 ${
         isPortrait
           ? 'w-full gap-0.5 px-2.5 py-1.5'
           : isDesktopHeader
@@ -535,7 +535,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
     return (
       <div
         data-testid="hud-portrait-header"
-        className="w-full shrink-0 z-20 pointer-events-none flex flex-col gap-1.5 px-3 sm:px-5 pt-[max(8px,env(safe-area-inset-top))] pb-1.5 bg-[#09090b] border-b border-zinc-800/75"
+        className="w-full shrink-0 z-20 pointer-events-none flex flex-col gap-1.5 px-3 sm:px-5 pt-[max(8px,env(safe-area-inset-top))] pb-1.5 bg-[#080512] border-b border-fuchsia-950/60"
       >
         <div className="flex items-center justify-between gap-2 max-w-[920px] w-full mx-auto">
           {telemetryStrip}
@@ -544,7 +544,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         {!hud.boss.active && !isRichPortrait && (
           <div className="w-full h-1 rounded-full bg-zinc-800/90 overflow-hidden" aria-hidden="true">
             <div
-              className="h-full bg-sky-400/85 origin-left transition-transform duration-150"
+              className="h-full bg-gradient-to-r from-fuchsia-400 to-teal-300 origin-left transition-transform duration-150"
               style={{ transform: `scaleX(${waveProgressRatio})` }}
             />
           </div>
@@ -569,7 +569,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         className="relative shrink-0 z-20 pointer-events-none flex flex-col"
         style={stageWidth ? { width: `${stageWidth}px` } : undefined}
       >
-        <div className="h-[54px] lg:h-[58px] w-full flex items-center justify-between gap-2.5 lg:gap-3 px-2.5 lg:px-3.5 bg-[#09090b] border-b border-zinc-800/80">
+        <div className="h-[54px] lg:h-[58px] w-full flex items-center justify-between gap-2.5 lg:gap-3 px-2.5 lg:px-3.5 bg-[#080512] border-b border-fuchsia-950/60">
           <div className="flex items-center gap-2.5 lg:gap-4 min-w-0">
             {telemetryStrip}
             {(comboMeter || activePowerUps) && (
@@ -601,7 +601,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         {utilityButtons}
       </div>
       {(comboMeter || activePowerUps) && (
-        <div className="flex flex-wrap items-center gap-3 px-3 py-1.5 rounded-lg bg-[#09090b]/85 border border-zinc-800/80 backdrop-blur-sm w-fit">
+        <div className="flex flex-wrap items-center gap-3 px-3 py-1.5 rounded-lg bg-[#080512]/85 border border-violet-900/55 backdrop-blur-sm w-fit">
           {comboMeter}
           {activePowerUps}
         </div>

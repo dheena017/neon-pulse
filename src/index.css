@@ -17,7 +17,7 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #09090b;
+    background-color: #080512;
     font-family: var(--font-display);
     user-select: none;
     -webkit-user-select: none;
@@ -44,7 +44,7 @@
 @supports (-moz-appearance: none) {
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: #2563eb #0b0e17;
+    scrollbar-color: #c026d3 #0b0717;
   }
 }
 
@@ -56,13 +56,13 @@
 
 .custom-scrollbar::-webkit-scrollbar-track,
 ::-webkit-scrollbar-track {
-  background: rgba(9, 12, 20, 0.85);
+  background: rgba(11, 7, 23, 0.92);
   border-radius: 9999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.55) 0%, rgba(37, 99, 235, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(232, 121, 249, 0.6) 0%, rgba(147, 51, 234, 0.78) 100%);
   border: 2px solid transparent;
   background-clip: content-box;
   border-radius: 9999px;
@@ -71,14 +71,14 @@
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.85) 0%, rgba(59, 130, 246, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(240, 171, 252, 0.88) 0%, rgba(192, 38, 211, 0.94) 100%);
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:active,
 ::-webkit-scrollbar-thumb:active {
-  background: #38bdf8;
+  background: #f0abfc;
   border: 2px solid transparent;
   background-clip: content-box;
 }

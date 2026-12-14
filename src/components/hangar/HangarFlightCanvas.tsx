@@ -139,10 +139,10 @@ export const HangarFlightCanvas: React.FC<HangarFlightCanvasProps> = ({
       ctx.save();
       ctx.scale(dpr, dpr);
 
-      ctx.fillStyle = '#090b12';
+      ctx.fillStyle = '#080512';
       ctx.fillRect(0, 0, width, height);
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.strokeStyle = 'rgba(232, 121, 249, 0.05)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = 36; x < width; x += 36) {
@@ -157,7 +157,7 @@ export const HangarFlightCanvas: React.FC<HangarFlightCanvasProps> = ({
 
       for (const s of stars) {
         const alpha = 0.16 + 0.16 * Math.sin(simTime * 1.6 + s.phase);
-        ctx.fillStyle = `rgba(186, 230, 253, ${alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(245, 208, 254, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -168,7 +168,7 @@ export const HangarFlightCanvas: React.FC<HangarFlightCanvasProps> = ({
       const glow = ctx.createRadialGradient(px, py, 6, px, py, 96);
       glow.addColorStop(0, `rgba(${tr}, ${tg}, ${tb}, ${isDashing ? 0.28 : 0.2})`);
       glow.addColorStop(0.55, `rgba(${tr}, ${tg}, ${tb}, 0.07)`);
-      glow.addColorStop(1, 'rgba(9, 11, 18, 0)');
+      glow.addColorStop(1, 'rgba(8, 5, 18, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(px - 96, py - 96, 192, 192);
 
@@ -180,7 +180,7 @@ export const HangarFlightCanvas: React.FC<HangarFlightCanvasProps> = ({
         ctx.setLineDash([4, 5]);
         ctx.beginPath();
         ctx.arc(px, py, magnetPx, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
+        ctx.strokeStyle = 'rgba(45, 212, 191, 0.28)';
         ctx.lineWidth = 1.25;
         ctx.stroke();
 
@@ -257,7 +257,7 @@ export const HangarFlightCanvas: React.FC<HangarFlightCanvasProps> = ({
   }, []);
 
   return (
-    <div className="relative flex flex-col justify-between overflow-hidden rounded-lg border border-zinc-800/90 bg-[#090b12]">
+    <div className="relative flex flex-col justify-between overflow-hidden rounded-lg border border-violet-900/50 bg-[#080512]">
       <canvas
         ref={previewCanvasRef}
         data-testid="customizer-preview-canvas"
@@ -272,11 +272,11 @@ export const HangarFlightCanvas: React.FC<HangarFlightCanvasProps> = ({
         {showRanges && (
           <>
             <span aria-hidden="true">·</span>
-            <span className="text-sky-300/90 font-mono tabular-nums">
+            <span className="text-teal-300/90 font-mono tabular-nums">
               Magnet {magnetRadius}px
             </span>
             <span aria-hidden="true">·</span>
-            <span className="text-violet-300/90 font-mono tabular-nums">
+            <span className="text-fuchsia-300/90 font-mono tabular-nums">
               Blast {shockwaveRadius}px
             </span>
           </>
@@ -294,8 +294,8 @@ export const HangarFlightCanvas: React.FC<HangarFlightCanvasProps> = ({
           }}
           className={`min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
             showRanges
-              ? 'border-sky-500/60 bg-sky-950/55 text-sky-200 hover:bg-sky-900/65'
-              : 'border-zinc-700/80 bg-[#121622]/90 text-zinc-300 hover:border-zinc-500 hover:text-white'
+              ? 'border-teal-500/60 bg-teal-950/55 text-teal-200 hover:bg-teal-900/65'
+              : 'border-violet-900/55 bg-[#150d28]/90 text-zinc-300 hover:border-fuchsia-500/50 hover:text-white'
           }`}
         >
           {showRanges ? 'Ranges On' : 'Ranges Off'}
@@ -307,7 +307,7 @@ export const HangarFlightCanvas: React.FC<HangarFlightCanvasProps> = ({
             e.currentTarget.blur();
             onTriggerDash();
           }}
-          className="min-h-[34px] rounded-lg border border-zinc-700/80 bg-[#121622]/95 px-3 py-1 text-[11px] font-semibold text-white transition-colors hover:border-sky-400/70 hover:bg-[#182034] cursor-pointer whitespace-nowrap"
+          className="min-h-[34px] rounded-lg border border-violet-900/55 bg-[#150d28]/95 px-3 py-1 text-[11px] font-semibold text-white transition-colors hover:border-fuchsia-400/70 hover:bg-[#1f123a] cursor-pointer whitespace-nowrap"
         >
           Test Dash
         </button>

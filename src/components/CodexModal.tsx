@@ -30,14 +30,14 @@ export const CodexModal: React.FC<CodexModalProps> = ({
   return (
     <div
       data-testid="codex-modal"
-      className="animate-overlay-fade fixed inset-0 z-30 flex flex-col items-center justify-center p-2.5 sm:p-5 bg-[#06080f]/84 backdrop-blur-md"
+      className="animate-overlay-fade fixed inset-0 z-30 flex flex-col items-center justify-center p-2.5 sm:p-5 bg-[#06040e]/84 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="codex-modal-title"
     >
-      <div className="animate-modal-enter flex flex-col w-full max-w-[820px] max-h-[94dvh] rounded-2xl border border-zinc-800/90 bg-gradient-to-b from-[#121624] to-[#0b0e17] shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)] overflow-hidden">
+      <div className="animate-modal-enter flex flex-col w-full max-w-[820px] max-h-[94dvh] rounded-2xl border border-fuchsia-950/70 bg-gradient-to-b from-[#170f2b] to-[#0b0717] shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)] overflow-hidden">
         {/* Unified Top Header + Inline Section Tabs */}
-        <div className="shrink-0 px-4 py-2.5 border-b border-zinc-800/90 bg-[#101421]/95 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="shrink-0 px-4 py-2.5 border-b border-fuchsia-950/60 bg-[#130c24]/95 flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <h2
               id="codex-modal-title"
@@ -49,7 +49,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({
               {defeatedSet.size}/20 Overlords
             </span>
             <span className="hidden md:inline text-xs text-zinc-400 tabular-nums">
-              · Best <span className="font-mono text-sky-300 font-semibold">W{bestWave}</span>
+              · Best <span className="font-mono text-teal-300 font-semibold">W{bestWave}</span>
             </span>
           </div>
 
@@ -57,7 +57,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({
             <div
               role="tablist"
               aria-label="Codex sections"
-              className="grid grid-cols-2 gap-1 rounded-lg border border-zinc-800/90 bg-[#090c14] p-0.5"
+              className="grid grid-cols-2 gap-1 rounded-lg border border-violet-900/50 bg-[#0b0716] p-0.5"
             >
               {(
                 [
@@ -77,10 +77,10 @@ export const CodexModal: React.FC<CodexModalProps> = ({
                       e.currentTarget.blur();
                       setActiveTab(tab.id);
                     }}
-                    className={`min-h-[28px] rounded-md px-2.5 py-1 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer ${
+                    className={`min-h-[28px] rounded-md px-2.5 py-1 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer ${
                       selected
-                        ? 'bg-[#2563EB] text-white shadow-[0_2px_10px_rgba(37,99,235,0.4)]'
-                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/70'
+                        ? 'bg-gradient-to-r from-[#9333ea] to-[#db2777] text-white shadow-[0_2px_10px_rgba(217,70,239,0.4)]'
+                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-violet-950/50'
                     }`}
                   >
                     {tab.label}
@@ -97,7 +97,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({
                 onClose();
               }}
               aria-label="Close codex"
-              className="min-h-[32px] rounded-lg bg-[#2563EB] px-3.5 py-1 text-xs font-bold text-white shadow-[0_4px_14px_rgba(37,99,235,0.35)] transition-colors hover:bg-[#1d4ed8] focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer shrink-0"
+              className="min-h-[32px] rounded-lg bg-gradient-to-r from-[#9333ea] to-[#db2777] px-3.5 py-1 text-xs font-bold text-white shadow-[0_4px_14px_rgba(217,70,239,0.4)] transition-colors hover:from-[#7e22ce] hover:to-[#be185d] focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer shrink-0"
             >
               Done
             </button>
@@ -126,9 +126,9 @@ export const CodexModal: React.FC<CodexModalProps> = ({
                       <div
                         key={enemy.kind}
                         data-testid={`codex-enemy-${enemy.kind}`}
-                        className="flex items-start gap-3.5 rounded-xl border border-zinc-800/90 bg-gradient-to-b from-[#161b2a] to-[#111521] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                        className="flex items-start gap-3.5 rounded-xl border border-violet-900/45 bg-gradient-to-b from-[#1b1233] to-[#110b22] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                       >
-                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-[#090c14] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-violet-900/50 bg-[#0b0716] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                           <EnemyPreviewCanvas kind={enemy.kind} size={52} />
                         </div>
                         <div className="min-w-0 flex-1">
@@ -151,8 +151,8 @@ export const CodexModal: React.FC<CodexModalProps> = ({
                           <p className="text-xs text-zinc-300 mt-1.5 leading-relaxed">
                             {enemy.behaviorSummary}
                           </p>
-                          <div className="mt-2 rounded-lg border border-sky-500/20 bg-sky-950/20 px-2.5 py-1.5 text-[11px] text-sky-200/95 leading-snug">
-                            <span className="font-semibold text-sky-300">Counterplay:</span>{' '}
+                          <div className="mt-2 rounded-lg border border-teal-500/25 bg-teal-950/20 px-2.5 py-1.5 text-[11px] text-teal-200/95 leading-snug">
+                            <span className="font-semibold text-teal-300">Counterplay:</span>{' '}
                             {enemy.counterplayTip}
                           </div>
                         </div>
@@ -173,10 +173,10 @@ export const CodexModal: React.FC<CodexModalProps> = ({
                   </span>
                 </div>
 
-                <div className="overflow-x-auto custom-scrollbar rounded-xl border border-zinc-800/90 bg-[#090c14]">
+                <div className="overflow-x-auto custom-scrollbar rounded-xl border border-violet-900/45 bg-[#0b0716]">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-zinc-800 bg-[#0e121e] text-[10px] uppercase tracking-wider text-zinc-400">
+                      <tr className="border-b border-violet-900/50 bg-[#120b23] text-[10px] uppercase tracking-wider text-zinc-400">
                         <th className="py-2.5 px-2.5 sm:px-3 font-semibold">Wave</th>
                         <th className="py-2.5 px-2.5 sm:px-3 font-semibold">Type</th>
                         <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-right">Time</th>
@@ -184,7 +184,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({
                         <th className="py-2.5 px-2.5 sm:px-3 font-semibold">Escalation / Unlock</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-zinc-800/60">
+                    <tbody className="divide-y divide-violet-900/30">
                       {SCHEDULE_PREVIEW_WAVES.map((w) => {
                         const info = getWaveScheduleInfo(w);
                         return (
@@ -194,8 +194,8 @@ export const CodexModal: React.FC<CodexModalProps> = ({
                               info.isBoss
                                 ? 'bg-rose-950/22'
                                 : w % 2 === 0
-                                  ? 'bg-[#0d111c]/55 hover:bg-zinc-900/45'
-                                  : 'hover:bg-zinc-900/45'
+                                  ? 'bg-[#110b22]/60 hover:bg-violet-950/35'
+                                  : 'hover:bg-violet-950/35'
                             }
                           >
                             <td className="py-2 px-2.5 sm:px-3 font-mono font-bold text-white tabular-nums whitespace-nowrap">
@@ -207,7 +207,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({
                                   ? 'text-rose-300'
                                   : info.wave === 12
                                     ? 'text-amber-300'
-                                    : 'text-sky-300'
+                                    : 'text-teal-300'
                               }`}
                             >
                               {info.isBoss ? 'Overlord' : info.wave === 6 ? '1×6' : info.wave === 12 ? '2×6 Surge' : 'Normal'}
@@ -237,7 +237,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({
           {/* TAB 2: 20 OVERLORDS PANTHEON */}
           {activeTab === 'overlords' && (
             <div data-testid="codex-panel-overlords" className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800/90 bg-[#090c14] px-3.5 py-2.5 text-xs text-zinc-300">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-violet-900/45 bg-[#0b0716] px-3.5 py-2.5 text-xs text-zinc-300">
                 <span>
                   Every 5th wave triggers a pure <strong className="text-white">60s Overlord duel</strong> with zero regular enemy interference.
                 </span>
@@ -255,11 +255,11 @@ export const CodexModal: React.FC<CodexModalProps> = ({
                       data-testid={`codex-overlord-${boss.id}`}
                       className={`flex items-start gap-3.5 rounded-xl border p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors ${
                         defeated
-                          ? 'border-emerald-500/45 bg-gradient-to-b from-emerald-950/20 to-[#111622]'
-                          : 'border-zinc-800/90 bg-gradient-to-b from-[#161b2a] to-[#111521]'
+                          ? 'border-emerald-500/45 bg-gradient-to-b from-emerald-950/20 to-[#110b22]'
+                          : 'border-violet-900/45 bg-gradient-to-b from-[#1b1233] to-[#110b22]'
                       }`}
                     >
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-[#090c14] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-violet-900/50 bg-[#0b0716] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                         <BossPreviewCanvas overlordId={boss.id} size={54} />
                       </div>
                       <div className="min-w-0 flex-1">

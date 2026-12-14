@@ -689,8 +689,8 @@ export function stepSimulation(
     p.scaleY = 0.72;
     input.dashBuffer = 0;
     events.dashed = true;
-    emitRing(sim, p.x, p.y, dashRadius, '#38bdf8', 0.34, 2.8);
-    emitParticles(sim, p.x, p.y, 14, '#60a5fa', 110, 290, 2, 4.5, 0.34, rng);
+    emitRing(sim, p.x, p.y, dashRadius, '#e879f9', 0.34, 2.8);
+    emitParticles(sim, p.x, p.y, 14, '#5eead4', 110, 290, 2, 4.5, 0.34, rng);
 
     let repelled = 0;
     for (let i = 0; i < sim.entities.length; i++) {
@@ -709,7 +709,7 @@ export function stepSimulation(
         e.vy = ny * knockSpeed;
         e.phaseTimer = 0;
         repelled++;
-        emitParticles(sim, e.x, e.y, 8, '#38bdf8', 70, 200, 1.8, 3.6, 0.28, rng);
+        emitParticles(sim, e.x, e.y, 8, '#f0abfc', 70, 200, 1.8, 3.6, 0.28, rng);
       }
     }
     if (repelled > 0) {
@@ -718,7 +718,7 @@ export function stepSimulation(
       sim.trauma = Math.max(sim.trauma, 0.24);
       events.pulsePush = true;
       events.hudDirty = true;
-      emitPopup(sim, p.x, p.y - 28, `PULSE PUSH +${pushBonus}`, '#7dd3fc');
+      emitPopup(sim, p.x, p.y - 28, `PULSE PUSH +${pushBonus}`, '#f5d0fe');
     }
   }
 

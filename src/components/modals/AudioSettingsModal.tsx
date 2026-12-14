@@ -30,14 +30,14 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({
   return (
     <div
       data-testid="audio-settings-modal"
-      className="animate-overlay-fade fixed inset-0 z-40 flex items-center justify-center p-2.5 sm:p-4 bg-[#06080f]/86 backdrop-blur-md overflow-hidden"
+      className="animate-overlay-fade fixed inset-0 z-40 flex items-center justify-center p-2.5 sm:p-4 bg-[#06040e]/86 backdrop-blur-md overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="audio-settings-title"
     >
-      <div className="animate-modal-enter flex flex-col w-full max-w-[388px] max-h-[94dvh] overflow-y-auto custom-scrollbar rounded-2xl border border-zinc-800/90 bg-gradient-to-b from-[#121624] to-[#0b0e17] shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div className="animate-modal-enter flex flex-col w-full max-w-[388px] max-h-[94dvh] overflow-y-auto custom-scrollbar rounded-2xl border border-fuchsia-950/70 bg-gradient-to-b from-[#170f2b] to-[#0b0717] shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)]">
         {/* Unified Top Header Bar */}
-        <div className="shrink-0 flex items-center justify-between gap-2.5 px-4 py-2.5 border-b border-zinc-800/90 bg-[#101421]/95">
+        <div className="shrink-0 flex items-center justify-between gap-2.5 px-4 py-2.5 border-b border-fuchsia-950/60 bg-[#130c24]/95">
           <h2
             id="audio-settings-title"
             className="text-base font-bold text-white tracking-tight truncate"
@@ -54,7 +54,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({
                 onResetDefaults();
               }}
               aria-label="Reset audio defaults"
-              className="min-h-[30px] rounded-lg border border-zinc-800 bg-[#151a2a] px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="min-h-[30px] rounded-lg border border-violet-900/50 bg-[#18102d] px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:border-fuchsia-500/50 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Reset
             </button>
@@ -67,7 +67,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({
                 onClose();
               }}
               aria-label="Close audio settings"
-              className="min-h-[30px] rounded-lg bg-[#2563EB] px-3.5 py-1 text-xs font-bold text-white shadow-[0_4px_14px_rgba(37,99,235,0.35)] transition-colors hover:bg-[#1d4ed8] focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="min-h-[30px] rounded-lg bg-gradient-to-r from-[#9333ea] to-[#db2777] px-3.5 py-1 text-xs font-bold text-white shadow-[0_4px_14px_rgba(217,70,239,0.4)] transition-colors hover:from-[#7e22ce] hover:to-[#be185d] focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Done
             </button>
@@ -77,13 +77,13 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({
         {/* Compact Controls Body (No Scrolling, No Footer) */}
         <div className="px-4 py-3 flex flex-col gap-2.5">
           {/* Master Sound Toggle */}
-          <div className="flex items-center justify-between gap-2.5 rounded-xl border border-zinc-800/90 bg-[#131826] px-3 py-2">
+          <div className="flex items-center justify-between gap-2.5 rounded-xl border border-violet-900/45 bg-[#140d26] px-3 py-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <div
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${
                   muted
                     ? 'border-zinc-700 bg-zinc-900 text-zinc-400'
-                    : 'border-sky-500/40 bg-sky-950/35 text-sky-300'
+                    : 'border-teal-500/45 bg-teal-950/35 text-teal-300'
                 }`}
               >
                 {muted ? (
@@ -116,10 +116,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({
                 e.currentTarget.blur();
                 onToggleMute();
               }}
-              className={`min-h-[30px] min-w-[68px] rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-blue-400 cursor-pointer shrink-0 ${
+              className={`min-h-[30px] min-w-[68px] rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-fuchsia-400 cursor-pointer shrink-0 ${
                 muted
                   ? 'border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:text-white'
-                  : 'border-sky-400/60 bg-sky-500/20 text-sky-200 hover:bg-sky-500/30'
+                  : 'border-teal-400/60 bg-teal-500/20 text-teal-200 hover:bg-teal-500/30'
               }`}
             >
               {muted ? 'Muted' : 'Enabled'}
@@ -127,10 +127,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({
           </div>
 
           {/* Music Volume Slider */}
-          <div className="rounded-xl border border-zinc-800/90 bg-gradient-to-b from-[#161b2a] to-[#121622] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+          <div className="rounded-xl border border-violet-900/45 bg-gradient-to-b from-[#1a1130] to-[#120b23] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
             <div className="flex items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-md border border-sky-500/35 bg-sky-950/30 text-sky-300">
+                <div className="flex h-6 w-6 items-center justify-center rounded-md border border-teal-500/35 bg-teal-950/30 text-teal-300">
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M9 18V5l12-2v13" />
                     <circle cx="6" cy="18" r="3" />
@@ -144,7 +144,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({
 
               <span
                 data-testid="music-volume-value"
-                className="font-mono text-xs font-bold text-sky-300 tabular-nums"
+                className="font-mono text-xs font-bold text-teal-300 tabular-nums"
               >
                 {muted ? '0%' : `${musicPct}%`}
               </span>
@@ -160,18 +160,18 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({
               value={musicPct}
               aria-label="Music volume"
               onChange={(e) => onChangeMusicVolume(Number(e.target.value) / 100)}
-              className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-sky-400 bg-zinc-800 focus-visible:outline-2 focus-visible:outline-sky-400"
+              className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-teal-400 bg-zinc-800 focus-visible:outline-2 focus-visible:outline-teal-400"
               style={{
-                background: `linear-gradient(to right, #38bdf8 0%, #38bdf8 ${musicPct}%, #27272a ${musicPct}%, #27272a 100%)`,
+                background: `linear-gradient(to right, #2dd4bf 0%, #2dd4bf ${musicPct}%, #27272a ${musicPct}%, #27272a 100%)`,
               }}
             />
           </div>
 
           {/* Sound Effects Volume Slider */}
-          <div className="rounded-xl border border-zinc-800/90 bg-gradient-to-b from-[#161b2a] to-[#121622] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+          <div className="rounded-xl border border-violet-900/45 bg-gradient-to-b from-[#1a1130] to-[#120b23] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
             <div className="flex items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-md border border-violet-500/35 bg-violet-950/30 text-violet-300">
+                <div className="flex h-6 w-6 items-center justify-center rounded-md border border-fuchsia-500/35 bg-fuchsia-950/30 text-fuchsia-300">
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                   </svg>
@@ -189,13 +189,13 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({
                     e.currentTarget.blur();
                     onTestSfx();
                   }}
-                  className="rounded-md border border-zinc-700 bg-[#141928] px-2 py-0.5 text-[10px] font-semibold text-zinc-200 transition-colors hover:border-violet-400/60 hover:text-white cursor-pointer"
+                  className="rounded-md border border-violet-800/60 bg-[#19102e] px-2 py-0.5 text-[10px] font-semibold text-zinc-200 transition-colors hover:border-fuchsia-400/60 hover:text-white cursor-pointer"
                 >
                   Test
                 </button>
                 <span
                   data-testid="sfx-volume-value"
-                  className="font-mono text-xs font-bold text-violet-300 tabular-nums min-w-[34px] text-right"
+                  className="font-mono text-xs font-bold text-fuchsia-300 tabular-nums min-w-[34px] text-right"
                 >
                   {muted ? '0%' : `${sfxPct}%`}
                 </span>
@@ -212,9 +212,9 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({
               value={sfxPct}
               aria-label="Sound effects volume"
               onChange={(e) => onChangeSfxVolume(Number(e.target.value) / 100)}
-              className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-violet-400 bg-zinc-800 focus-visible:outline-2 focus-visible:outline-violet-400"
+              className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-fuchsia-400 bg-zinc-800 focus-visible:outline-2 focus-visible:outline-fuchsia-400"
               style={{
-                background: `linear-gradient(to right, #a78bfa 0%, #a78bfa ${sfxPct}%, #27272a ${sfxPct}%, #27272a 100%)`,
+                background: `linear-gradient(to right, #e879f9 0%, #e879f9 ${sfxPct}%, #27272a ${sfxPct}%, #27272a 100%)`,
               }}
             />
           </div>

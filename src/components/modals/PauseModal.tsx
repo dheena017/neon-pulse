@@ -32,17 +32,17 @@ export const PauseModal: React.FC<PauseModalProps> = ({
 }) => {
   return (
     <div
-      className="animate-overlay-fade fixed inset-0 z-30 flex items-center justify-center p-2.5 sm:p-4 bg-[#09090b]/82 backdrop-blur-sm overflow-hidden"
+      className="animate-overlay-fade fixed inset-0 z-30 flex items-center justify-center p-2.5 sm:p-4 bg-[#06040e]/84 backdrop-blur-sm overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pause-modal-title"
     >
-      <div className="animate-modal-enter w-full max-w-[336px] max-h-[94dvh] overflow-y-auto custom-scrollbar rounded-2xl border border-zinc-800 bg-[#10121a] p-4 [@media(max-height:460px)]:p-3 shadow-2xl text-center">
+      <div className="animate-modal-enter w-full max-w-[336px] max-h-[94dvh] overflow-y-auto custom-scrollbar rounded-2xl border border-fuchsia-950/70 bg-gradient-to-b from-[#170f2b] to-[#0b0717] p-4 [@media(max-height:460px)]:p-3 shadow-[0_24px_80px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.06)] text-center">
         <h2 id="pause-modal-title" className="text-xl font-bold text-white tracking-tight">
           Paused
         </h2>
 
-        <div className="mt-2.5 grid grid-cols-3 gap-2 border-y border-zinc-800/90 py-2">
+        <div className="mt-2.5 grid grid-cols-3 gap-2 border-y border-violet-900/45 py-2">
           <div className="flex flex-col">
             <span className="text-[10px] font-medium uppercase tracking-wider text-zinc-400">
               Score
@@ -55,7 +55,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
             <span className="text-[10px] font-medium uppercase tracking-wider text-zinc-400">
               Wave
             </span>
-            <span className="font-mono text-lg font-bold text-sky-400 tabular-nums mt-0.5">
+            <span className="font-mono text-lg font-bold text-fuchsia-300 tabular-nums mt-0.5">
               {wave}
             </span>
           </div>
@@ -76,7 +76,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
               e.currentTarget.blur();
               onResume();
             }}
-            className="w-full min-h-[42px] [@media(max-height:460px)]:min-h-[38px] rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#1d4ed8] focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+            className="w-full min-h-[42px] [@media(max-height:460px)]:min-h-[38px] rounded-xl bg-gradient-to-r from-[#9333ea] to-[#db2777] px-4 py-2 text-sm font-bold text-white shadow-[0_4px_16px_rgba(217,70,239,0.4)] transition-colors hover:from-[#7e22ce] hover:to-[#be185d] focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
           >
             Resume
           </button>
@@ -106,7 +106,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
                 e.currentTarget.blur();
                 onOpenAudioSettings();
               }}
-              className="min-h-[38px] rounded-xl border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:border-sky-500/50 hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="min-h-[38px] rounded-xl border border-violet-900/50 bg-[#140d26] px-2.5 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:border-teal-400/55 hover:bg-[#1c1234] focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Audio Settings
             </button>
@@ -117,7 +117,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
                 e.currentTarget.blur();
                 onRestart();
               }}
-              className="min-h-[38px] rounded-xl border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="min-h-[38px] rounded-xl border border-violet-900/50 bg-[#140d26] px-2.5 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:border-fuchsia-400/50 hover:bg-[#1c1234] focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Restart Run
             </button>
@@ -131,7 +131,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
                 e.currentTarget.blur();
                 onToggleHandedness();
               }}
-              className="w-full min-h-[36px] rounded-xl border border-zinc-800 bg-[#141825] px-3 py-1 text-xs font-semibold text-sky-300 transition-colors hover:border-sky-500/50 hover:text-white focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="w-full min-h-[36px] rounded-xl border border-violet-900/50 bg-[#140d26] px-3 py-1 text-xs font-semibold text-teal-300 transition-colors hover:border-teal-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Controls: {handedness === 'left' ? 'Left-Handed' : 'Right-Handed'} (Swap)
             </button>
@@ -143,7 +143,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
               e.currentTarget.blur();
               onTitle();
             }}
-            className="w-full min-h-[34px] rounded-xl border border-zinc-800/80 px-4 py-1 text-xs font-medium text-zinc-400 transition-colors hover:border-zinc-700 hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+            className="w-full min-h-[34px] rounded-xl border border-violet-900/40 px-4 py-1 text-xs font-medium text-zinc-400 transition-colors hover:border-fuchsia-800/60 hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
           >
             Home
           </button>

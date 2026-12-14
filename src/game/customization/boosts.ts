@@ -32,7 +32,7 @@ export const RUN_BOOST_CATALOG: readonly RunBoostDefinition[] = [
     effectLabel: '+18% Speed · -0.25s Dash',
     description: 'Grants +18% flight speed, +45px magnet pull, and faster Dash for one run.',
     cost: 60,
-    accentHex: '#38bdf8',
+    accentHex: '#2dd4bf',
   },
 ] as const;
 

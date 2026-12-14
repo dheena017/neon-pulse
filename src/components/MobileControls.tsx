@@ -108,8 +108,8 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
         }}
         className={`pointer-events-auto relative flex flex-col items-center justify-center rounded-xl border transition-all duration-150 active:scale-95 select-none touch-none cursor-pointer shrink-0 overflow-hidden ${sizeClass} ${
           isDashReady
-            ? 'border-sky-300/85 bg-[radial-gradient(circle_at_35%_25%,#3b82f6_0%,#2563eb_52%,#1e3a8a_100%)] text-white shadow-[0_8px_28px_rgba(37,99,235,0.48),inset_0_1px_0_rgba(255,255,255,0.35)]'
-            : 'border-zinc-700/85 bg-gradient-to-b from-[#141927] to-[#0e121d] text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
+            ? 'border-fuchsia-300/85 bg-[radial-gradient(circle_at_35%_25%,#e879f9_0%,#c026d3_52%,#581c87_100%)] text-white shadow-[0_8px_28px_rgba(217,70,239,0.5),inset_0_1px_0_rgba(255,255,255,0.35)]'
+            : 'border-violet-900/55 bg-gradient-to-b from-[#170f2b] to-[#0e081c] text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
         }`}
       >
         <svg
@@ -132,7 +132,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
             cy={svgSize / 2}
             r={ringR}
             fill="none"
-            stroke={isDashReady ? '#bae6fd' : '#38bdf8'}
+            stroke={isDashReady ? '#f5d0fe' : '#e879f9'}
             strokeWidth="3.2"
             strokeLinecap="round"
             strokeDasharray={circ}
@@ -143,7 +143,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
         <svg
           viewBox="0 0 24 24"
           className={`relative z-10 ${compactPortrait || mode === 'landscape-floating' ? 'h-3.5 w-3.5 mb-0.5' : 'h-4 w-4 mb-1'} ${
-            isDashReady ? 'text-sky-100' : 'text-zinc-500'
+            isDashReady ? 'text-fuchsia-100' : 'text-zinc-500'
           }`}
           fill="currentColor"
           aria-hidden="true"
@@ -156,7 +156,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
         </span>
         <span
           className={`relative z-10 mt-1 font-mono text-[10px] font-bold tabular-nums leading-none ${
-            isDashReady ? 'text-sky-100' : 'text-sky-400/90'
+            isDashReady ? 'text-fuchsia-100' : 'text-fuchsia-300/90'
           }`}
         >
           {isDashReady ? 'READY' : `${dashCooldown.toFixed(1)}s`}
@@ -212,21 +212,21 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
         compactCorner
           ? `${tabletLandscape ? 'h-28 w-28' : 'h-24 w-24'} ${
               touchState.active
-                ? 'border-sky-400/85 bg-[#11192e]/90 shadow-[inset_0_0_24px_rgba(56,189,248,0.18)]'
-                : 'border-zinc-700/75 bg-[#0c101a]/78 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
+                ? 'border-fuchsia-400/85 bg-[#1b0f32]/90 shadow-[inset_0_0_24px_rgba(232,121,249,0.2)]'
+                : 'border-violet-900/60 bg-[#120b24]/78 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
             }`
           : `flex-1 ${
               touchState.active
-                ? 'border-sky-400/80 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.22)_0%,rgba(12,16,28,0.98)_75%)] shadow-[inset_0_0_32px_rgba(56,189,248,0.16),inset_0_1px_0_rgba(125,211,252,0.15)]'
-                : 'border-zinc-800/90 bg-[radial-gradient(circle_at_center,rgba(30,58,138,0.14)_0%,rgba(11,14,22,0.98)_74%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),inset_0_0_24px_rgba(2,6,23,0.75)]'
+                ? 'border-fuchsia-400/80 bg-[radial-gradient(circle_at_center,rgba(192,38,211,0.24)_0%,rgba(14,8,28,0.98)_75%)] shadow-[inset_0_0_32px_rgba(232,121,249,0.18),inset_0_1px_0_rgba(245,208,254,0.15)]'
+                : 'border-violet-900/55 bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.16)_0%,rgba(11,7,23,0.98)_74%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),inset_0_0_24px_rgba(8,5,18,0.75)]'
             }`
       }`}
     >
       {/* Subtle Corner Ticks */}
-      <span className="pointer-events-none absolute top-2.5 left-2.5 h-2.5 w-2.5 border-t border-l border-sky-400/35 rounded-tl-[2px]" aria-hidden="true" />
-      <span className="pointer-events-none absolute top-2.5 right-2.5 h-2.5 w-2.5 border-t border-r border-sky-400/35 rounded-tr-[2px]" aria-hidden="true" />
-      <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-sky-400/35 rounded-bl-[2px]" aria-hidden="true" />
-      <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b border-r border-sky-400/35 rounded-br-[2px]" aria-hidden="true" />
+      <span className="pointer-events-none absolute top-2.5 left-2.5 h-2.5 w-2.5 border-t border-l border-fuchsia-400/40 rounded-tl-[2px]" aria-hidden="true" />
+      <span className="pointer-events-none absolute top-2.5 right-2.5 h-2.5 w-2.5 border-t border-r border-fuchsia-400/40 rounded-tr-[2px]" aria-hidden="true" />
+      <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-fuchsia-400/40 rounded-bl-[2px]" aria-hidden="true" />
+      <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b border-r border-fuchsia-400/40 rounded-br-[2px]" aria-hidden="true" />
 
       {/* Reference Crosshair & Concentric Radar Rings */}
       <div
@@ -238,7 +238,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
         aria-hidden="true"
       />
       <div
-        className={`pointer-events-none absolute rounded-full border border-sky-500/15 ${
+        className={`pointer-events-none absolute rounded-full border border-fuchsia-500/20 ${
           compactCorner ? 'h-14 w-14' : 'h-24 w-24'
         }`}
         aria-hidden="true"
@@ -253,7 +253,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
       {!touchState.active && (
         <div className="pointer-events-none flex flex-col items-center text-center px-3">
           <div className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-sky-400/80 shadow-[0_0_8px_rgba(56,189,248,0.8)]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-teal-400/85 shadow-[0_0_8px_rgba(45,212,191,0.85)]" aria-hidden="true" />
             <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-200">
               {compactCorner ? 'Steer' : 'Flight Trackpad'}
             </span>
@@ -277,7 +277,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
               y1={touchState.oy}
               x2={touchState.x}
               y2={touchState.y}
-              stroke="rgba(56, 189, 248, 0.72)"
+              stroke="rgba(232, 121, 249, 0.78)"
               strokeWidth="2.5"
               strokeLinecap="round"
             />
@@ -285,20 +285,20 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
               cx={touchState.ox}
               cy={touchState.oy}
               r={13}
-              fill="rgba(56, 189, 248, 0.1)"
-              stroke="rgba(148, 163, 184, 0.55)"
+              fill="rgba(232, 121, 249, 0.12)"
+              stroke="rgba(192, 132, 252, 0.55)"
               strokeWidth="1.5"
             />
-            <circle cx={touchState.ox} cy={touchState.oy} r={3} fill="rgba(186, 230, 253, 0.75)" />
+            <circle cx={touchState.ox} cy={touchState.oy} r={3} fill="rgba(245, 208, 254, 0.8)" />
           </svg>
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-sky-300 bg-sky-400/25 shadow-[0_0_26px_rgba(56,189,248,0.55)] flex items-center justify-center ${
+            className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-fuchsia-300 bg-fuchsia-400/25 shadow-[0_0_26px_rgba(232,121,249,0.58)] flex items-center justify-center ${
               compactCorner ? 'h-9 w-9' : 'h-12 w-12'
             }`}
             style={{ left: `${touchState.x}px`, top: `${touchState.y}px` }}
           >
-            <span className="h-2.5 w-2.5 rounded-full bg-sky-100 shadow-[0_0_10px_#e0f2fe]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-fuchsia-100 shadow-[0_0_10px_#fae8ff]" />
           </div>
         </>
       )}
@@ -354,7 +354,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
     <div
       data-testid="mobile-controls-deck"
       style={{ height: `${resolvedDeckHeight}px` }}
-      className="w-full shrink-0 px-3 sm:px-5 pt-2 pb-[max(12px,env(safe-area-inset-bottom))] select-none bg-gradient-to-b from-[#0b0e17] to-[#080a10] border-t border-zinc-800/90 shadow-[inset_0_1px_0_rgba(148,163,184,0.08)]"
+      className="w-full shrink-0 px-3 sm:px-5 pt-2 pb-[max(12px,env(safe-area-inset-bottom))] select-none bg-gradient-to-b from-[#120b24] to-[#080512] border-t border-fuchsia-950/60 shadow-[inset_0_1px_0_rgba(232,121,249,0.1)]"
     >
       <div className="mx-auto flex h-full w-full max-w-[560px] flex-col gap-2">
         {/* Deck Utility Bar with Handedness Swap */}
@@ -366,7 +366,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
             <span className="text-zinc-700" aria-hidden="true">·</span>
             <span
               className={`font-mono text-[10px] font-semibold uppercase tracking-wider tabular-nums ${
-                isDashReady ? 'text-sky-400' : 'text-zinc-500'
+                isDashReady ? 'text-teal-300' : 'text-zinc-500'
               }`}
             >
               {isDashReady ? 'Dash Ready' : `Dash ${dashCooldown.toFixed(1)}s`}
@@ -381,9 +381,9 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
                 e.currentTarget.blur();
                 onToggleHandedness();
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#121624] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-zinc-300 transition-colors hover:border-sky-500/50 hover:bg-[#171d2f] hover:text-white cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-violet-900/55 bg-[#150d28] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-zinc-300 transition-colors hover:border-fuchsia-400/55 hover:bg-[#1e1237] hover:text-white cursor-pointer shrink-0"
             >
-              <svg viewBox="0 0 24 24" className="h-3 w-3 text-sky-400" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" className="h-3 w-3 text-fuchsia-300" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M16 3l4 4-4 4" />
                 <path d="M20 7H4" />
                 <path d="M8 21l-4-4 4-4" />
@@ -397,7 +397,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
         <div className="flex-1 min-h-0 flex items-stretch gap-3">
           {handedness === 'left' ? (
             <>
-              <div className="flex flex-col items-center justify-center shrink-0 rounded-2xl border border-zinc-800/85 bg-[#090c14] p-1.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.65)]">
+              <div className="flex flex-col items-center justify-center shrink-0 rounded-2xl border border-violet-900/55 bg-[#0c0718] p-1.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.65)]">
                 {renderDashButton(dashSizeClass, dashSvgSize, ringRadius)}
                 <span className="sr-only">
                   {Math.round((dashOffset / Math.max(1, ringCircumference)) * 100)}% remaining
@@ -408,7 +408,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
           ) : (
             <>
               {renderTrackpad(false)}
-              <div className="flex flex-col items-center justify-center shrink-0 rounded-2xl border border-zinc-800/85 bg-[#090c14] p-1.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.65)]">
+              <div className="flex flex-col items-center justify-center shrink-0 rounded-2xl border border-violet-900/55 bg-[#0c0718] p-1.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.65)]">
                 {renderDashButton(dashSizeClass, dashSvgSize, ringRadius)}
                 <span className="sr-only">
                   {Math.round((dashOffset / Math.max(1, ringCircumference)) * 100)}% remaining

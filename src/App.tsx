@@ -1524,7 +1524,7 @@ export default function App() {
   return (
     <main
       data-device-mode={stageLayout.deviceMode}
-      className={`relative w-full h-full flex bg-[#09090b] overflow-hidden ${
+      className={`relative w-full h-full flex bg-[#080512] overflow-hidden ${
         showPortraitDeck
           ? 'flex-col items-center'
           : showDockedHeader
@@ -1558,7 +1558,7 @@ export default function App() {
 
       <div
         ref={stageRef}
-        className={`relative overflow-hidden bg-[#0d0f16] shadow-[0_0_50px_rgba(37,99,235,0.16)] ${
+        className={`relative overflow-hidden bg-[#0c0718] shadow-[0_0_54px_rgba(192,38,211,0.22)] ${
           showPortraitDeck ? 'flex-1 min-h-0 w-full' : 'shrink-0'
         }`}
         style={

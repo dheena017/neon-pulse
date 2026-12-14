@@ -53,7 +53,7 @@ export function stepPulseZone(
         events.hudDirty = true;
         sim.trauma = Math.max(sim.trauma, 0.42);
         sim.flashAlpha = 0.22;
-        sim.flashColor = '#38bdf8';
+        sim.flashColor = '#2dd4bf';
 
         for (let j = sim.entities.length - 1; j >= 0; j--) {
           const hz = sim.entities[j];
@@ -68,9 +68,9 @@ export function stepPulseZone(
           sim.newBestThisRun = true;
           events.newBest = true;
         }
-        emitRing(sim, zone.x, zone.y, 280, '#38bdf8', 0.52, 3.5);
-        emitParticles(sim, zone.x, zone.y, 24, '#7dd3fc', 110, 340, 2.5, 5, 0.5, rng);
-        emitPopup(sim, zone.x, zone.y - 16, `ZONE +${zoneBonus}`, '#7dd3fc');
+        emitRing(sim, zone.x, zone.y, 280, '#2dd4bf', 0.52, 3.5);
+        emitParticles(sim, zone.x, zone.y, 24, '#5eead4', 110, 340, 2.5, 5, 0.5, rng);
+        emitPopup(sim, zone.x, zone.y - 16, `ZONE +${zoneBonus}`, '#99f6e4');
       }
     } else {
       zone.charge = Math.max(0, zone.charge - dt * 0.28);
@@ -339,7 +339,7 @@ export function stepEntitiesAndCollisions(
                 x: hz.x,
                 y: hz.y,
                 count: 12,
-                color: '#7dd3fc',
+                color: '#f0abfc',
                 minSpeed: 90,
                 maxSpeed: 280,
                 minSize: 2,
@@ -370,17 +370,17 @@ export function stepEntitiesAndCollisions(
           sim.pendingImpacts.push({
             trauma: 0.7,
             flashAlpha: 0.34,
-            flashColor: '#38bdf8',
+            flashColor: '#e879f9',
             rings: [
-              { x: pickupX, y: pickupY, maxRadius: 680, color: '#e0f2fe', life: 0.6, lineWidth: 4 },
-              { x: pickupX, y: pickupY, maxRadius: 440, color: '#38bdf8', life: 0.48, lineWidth: 2.5 },
+              { x: pickupX, y: pickupY, maxRadius: 680, color: '#fae8ff', life: 0.6, lineWidth: 4 },
+              { x: pickupX, y: pickupY, maxRadius: 440, color: '#e879f9', life: 0.48, lineWidth: 2.5 },
             ],
             particles: [
-              { x: pickupX, y: pickupY, count: 28, color: '#e0f2fe', minSpeed: 150, maxSpeed: 440, minSize: 2.5, maxSize: 5.5, life: 0.55 },
+              { x: pickupX, y: pickupY, count: 28, color: '#fae8ff', minSpeed: 150, maxSpeed: 440, minSize: 2.5, maxSize: 5.5, life: 0.55 },
               ...hazardBursts,
             ],
           });
-          emitPopup(sim, pickupX, pickupY - 18, `EMP NOVA +${novaPts}`, '#e0f2fe');
+          emitPopup(sim, pickupX, pickupY - 18, `EMP NOVA +${novaPts}`, '#f5d0fe');
           i = Math.min(i, sim.entities.length);
         }
       } else if (!isHazard(e.kind)) {
@@ -412,7 +412,7 @@ export function stepEntitiesAndCollisions(
           e.x,
           e.y,
           isGold ? 16 : 9,
-          isGold ? '#fbbf24' : '#38bdf8',
+          isGold ? '#fbbf24' : '#2dd4bf',
           80,
           isGold ? 300 : 210,
           2,
@@ -426,7 +426,7 @@ export function stepEntitiesAndCollisions(
           e.x,
           e.y - 12,
           comboLabel,
-          scoreMult > 1 ? '#f0abfc' : isGold ? '#fde047' : '#7dd3fc'
+          scoreMult > 1 ? '#f0abfc' : isGold ? '#fde047' : '#5eead4'
         );
 
         if (sim.score > sim.bestScore) {

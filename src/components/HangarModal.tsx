@@ -154,19 +154,19 @@ export const HangarModal: React.FC<HangarModalProps> = ({
   if (mods.bonusInvulnSeconds > 0) {
     activeBonuses.push({
       label: `+${mods.bonusInvulnSeconds.toFixed(1)}s Invuln`,
-      colorClass: 'text-sky-300',
+      colorClass: 'text-teal-300',
     });
   }
   if (mods.grazeScoreMult > 1) {
     activeBonuses.push({
       label: `+${Math.round((mods.grazeScoreMult - 1) * 100)}% Graze Pts`,
-      colorClass: 'text-violet-300',
+      colorClass: 'text-fuchsia-300',
     });
   }
   if (mods.comboDurationMult > 1) {
     activeBonuses.push({
       label: `+${Math.round((mods.comboDurationMult - 1) * 100)}% Combo Window`,
-      colorClass: 'text-sky-300',
+      colorClass: 'text-teal-300',
     });
   }
   if (mods.grazeRadiusBonus > 0) {
@@ -203,14 +203,14 @@ export const HangarModal: React.FC<HangarModalProps> = ({
   return (
     <div
       data-testid="hangar-modal"
-      className="animate-overlay-fade fixed inset-0 z-30 flex flex-col items-center justify-center p-2.5 sm:p-5 bg-[#06080f]/84 backdrop-blur-md"
+      className="animate-overlay-fade fixed inset-0 z-30 flex flex-col items-center justify-center p-2.5 sm:p-5 bg-[#06040e]/84 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="hangar-modal-title"
     >
-      <div className="animate-modal-enter flex flex-col w-full max-w-[940px] max-h-[95dvh] rounded-2xl border border-zinc-800/90 bg-gradient-to-b from-[#121624] to-[#0b0e17] shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)] overflow-hidden">
+      <div className="animate-modal-enter flex flex-col w-full max-w-[940px] max-h-[95dvh] rounded-2xl border border-fuchsia-950/70 bg-gradient-to-b from-[#170f2b] to-[#0b0717] shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)] overflow-hidden">
         {/* Unified Top Header Bar */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 border-b border-zinc-800/90 bg-[#101421]/95">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 border-b border-fuchsia-950/60 bg-[#130c24]/95">
           <div className="flex items-center gap-2 min-w-0">
             <h2
               id="hangar-modal-title"
@@ -218,7 +218,7 @@ export const HangarModal: React.FC<HangarModalProps> = ({
             >
               Ship Hangar
             </h2>
-            <span className="font-mono text-[11px] font-semibold text-violet-300/95 bg-violet-950/45 border border-violet-500/30 rounded-md px-1.5 py-0.5 tabular-nums shrink-0">
+            <span className="font-mono text-[11px] font-semibold text-fuchsia-300/95 bg-fuchsia-950/45 border border-fuchsia-500/35 rounded-md px-1.5 py-0.5 tabular-nums shrink-0">
               {unlockedSkinsCount + unlockedTrailsCount}/{SHIP_SKINS.length + TRAIL_COLORS.length}
             </span>
           </div>
@@ -232,7 +232,7 @@ export const HangarModal: React.FC<HangarModalProps> = ({
                   e.currentTarget.blur();
                   onSwitchToShop();
                 }}
-                className="min-h-[32px] rounded-lg border border-zinc-700/80 bg-[#151a2a] px-2.5 py-1 text-xs font-semibold text-zinc-200 transition-colors hover:border-sky-400/60 hover:text-white disabled:opacity-45 whitespace-nowrap cursor-pointer"
+                className="min-h-[32px] rounded-lg border border-violet-900/55 bg-[#18102d] px-2.5 py-1 text-xs font-semibold text-zinc-200 transition-colors hover:border-teal-400/60 hover:text-white disabled:opacity-45 whitespace-nowrap cursor-pointer"
               >
                 Shop
               </button>
@@ -246,7 +246,7 @@ export const HangarModal: React.FC<HangarModalProps> = ({
                 handleReset();
               }}
               aria-label="Reset Defaults"
-              className="min-h-[32px] rounded-lg border border-zinc-800 bg-[#151a2a] px-2.5 py-1 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="min-h-[32px] rounded-lg border border-violet-900/50 bg-[#18102d] px-2.5 py-1 text-xs font-medium text-zinc-300 transition-colors hover:border-fuchsia-500/50 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Reset
             </button>
@@ -267,11 +267,11 @@ export const HangarModal: React.FC<HangarModalProps> = ({
               +{REWARDED_AD_CREDITS_BONUS} Shards
             </button>
 
-            <div className="flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#0b0e18] px-2.5 py-1 min-h-[32px]">
+            <div className="flex items-center gap-1.5 rounded-lg border border-violet-900/50 bg-[#0b0716] px-2.5 py-1 min-h-[32px]">
               <PickupSpriteIcon id="orb" size={16} />
               <span
                 data-testid="hangar-credits"
-                className="font-mono text-xs sm:text-sm font-bold text-sky-300 tabular-nums"
+                className="font-mono text-xs sm:text-sm font-bold text-teal-300 tabular-nums"
               >
                 {progression.credits}
               </span>
@@ -285,7 +285,7 @@ export const HangarModal: React.FC<HangarModalProps> = ({
                 onClose();
               }}
               aria-label="Done, close hangar"
-              className="min-h-[32px] rounded-lg bg-[#2563EB] px-3.5 py-1 text-xs font-bold text-white shadow-[0_4px_14px_rgba(37,99,235,0.35)] transition-colors hover:bg-[#1d4ed8] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-blue-400 whitespace-nowrap cursor-pointer"
+              className="min-h-[32px] rounded-lg bg-gradient-to-r from-[#9333ea] to-[#db2777] px-3.5 py-1 text-xs font-bold text-white shadow-[0_4px_14px_rgba(217,70,239,0.4)] transition-colors hover:from-[#7e22ce] hover:to-[#be185d] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-fuchsia-400 whitespace-nowrap cursor-pointer"
             >
               Done
             </button>
@@ -295,7 +295,7 @@ export const HangarModal: React.FC<HangarModalProps> = ({
         {/* Hangar Body */}
         <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar px-3.5 sm:px-4 py-2.5 flex flex-col gap-3">
           {/* Top Stage: Live Flight Lab + Active Loadout Telemetry */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-3 items-stretch rounded-xl border border-zinc-800/90 bg-[#090c14] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-3 items-stretch rounded-xl border border-violet-900/45 bg-[#0c0718] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
             <HangarFlightCanvas
               skinId={previewSkinId}
               trailId={previewTrailId}
@@ -339,7 +339,7 @@ export const HangarModal: React.FC<HangarModalProps> = ({
                         e.currentTarget.blur();
                         handleRandomize();
                       }}
-                      className="min-h-[32px] shrink-0 rounded-lg border border-zinc-700/80 bg-[#141928] px-2.5 py-1 text-[11px] font-semibold text-zinc-200 transition-colors hover:border-sky-400/60 hover:bg-[#1a2135] hover:text-white disabled:opacity-40 cursor-pointer whitespace-nowrap"
+                      className="min-h-[32px] shrink-0 rounded-lg border border-violet-900/55 bg-[#18102d] px-2.5 py-1 text-[11px] font-semibold text-zinc-200 transition-colors hover:border-fuchsia-400/60 hover:bg-[#21153b] hover:text-white disabled:opacity-40 cursor-pointer whitespace-nowrap"
                     >
                       Randomize
                     </button>
@@ -348,17 +348,17 @@ export const HangarModal: React.FC<HangarModalProps> = ({
 
                 {/* 4 Core Telemetry Figures in Clean Recessed Cells */}
                 <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums">
-                  <div className="rounded-lg border border-zinc-800/80 bg-[#111626] px-2.5 py-2">
+                  <div className="rounded-lg border border-violet-900/45 bg-[#150d28] px-2.5 py-2">
                     <div className="text-[10px] uppercase tracking-wider text-zinc-500">Speed</div>
                     <div
                       className={`text-xs sm:text-sm font-bold mt-0.5 ${
-                        mods.speedMultiplier > 1 ? 'text-sky-300' : 'text-zinc-100'
+                        mods.speedMultiplier > 1 ? 'text-teal-300' : 'text-zinc-100'
                       }`}
                     >
                       {Math.round(mods.speedMultiplier * 100)}%
                     </div>
                   </div>
-                  <div className="rounded-lg border border-zinc-800/80 bg-[#111626] px-2.5 py-2">
+                  <div className="rounded-lg border border-violet-900/45 bg-[#150d28] px-2.5 py-2">
                     <div className="text-[10px] uppercase tracking-wider text-zinc-500">Shields</div>
                     <div
                       className={`text-xs sm:text-sm font-bold mt-0.5 ${
@@ -368,21 +368,21 @@ export const HangarModal: React.FC<HangarModalProps> = ({
                       {mods.startShieldCharges}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-zinc-800/80 bg-[#111626] px-2.5 py-2">
+                  <div className="rounded-lg border border-violet-900/45 bg-[#150d28] px-2.5 py-2">
                     <div className="text-[10px] uppercase tracking-wider text-zinc-500">Dash</div>
                     <div
                       className={`text-xs sm:text-sm font-bold mt-0.5 ${
-                        mods.dashCooldownSeconds < 1.65 ? 'text-violet-300' : 'text-zinc-100'
+                        mods.dashCooldownSeconds < 1.65 ? 'text-fuchsia-300' : 'text-zinc-100'
                       }`}
                     >
                       {mods.dashCooldownSeconds.toFixed(2)}s
                     </div>
                   </div>
-                  <div className="rounded-lg border border-zinc-800/80 bg-[#111626] px-2.5 py-2">
+                  <div className="rounded-lg border border-violet-900/45 bg-[#150d28] px-2.5 py-2">
                     <div className="text-[10px] uppercase tracking-wider text-zinc-500">Blast</div>
                     <div
                       className={`text-xs sm:text-sm font-bold mt-0.5 ${
-                        mods.dashShockwaveRadius > 155 ? 'text-sky-300' : 'text-zinc-100'
+                        mods.dashShockwaveRadius > 155 ? 'text-teal-300' : 'text-zinc-100'
                       }`}
                     >
                       {mods.dashShockwaveRadius}px
@@ -441,20 +441,20 @@ export const HangarModal: React.FC<HangarModalProps> = ({
                         onUnlockTrailWithCredits(lockedTarget.id as TrailColorId);
                       }
                     }}
-                    className="w-full min-h-[44px] rounded-xl border border-zinc-700 bg-[#121726] px-4 py-2 text-xs font-semibold text-sky-300 transition-colors hover:border-sky-400/70 disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-sky-400 whitespace-nowrap cursor-pointer tabular-nums"
+                    className="w-full min-h-[44px] rounded-xl border border-violet-800/60 bg-[#170f2b] px-4 py-2 text-xs font-semibold text-teal-300 transition-colors hover:border-teal-400/70 disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-teal-400 whitespace-nowrap cursor-pointer tabular-nums"
                   >
                     Unlock for {lockedTarget.price} Shards
                   </button>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-2.5 text-[11px] leading-snug">
-                  <div className="min-w-0 rounded-lg border border-sky-500/25 bg-[#111522] px-2.5 py-2">
+                  <div className="min-w-0 rounded-lg border border-teal-500/25 bg-[#150d28] px-2.5 py-2">
                     <div className="text-[10px] uppercase tracking-wider text-zinc-500">Hull Perk</div>
-                    <div className="font-semibold text-sky-300 truncate mt-0.5">{activeSkin.perkTitle}</div>
+                    <div className="font-semibold text-teal-300 truncate mt-0.5">{activeSkin.perkTitle}</div>
                   </div>
-                  <div className="min-w-0 rounded-lg border border-violet-500/25 bg-[#111522] px-2.5 py-2">
+                  <div className="min-w-0 rounded-lg border border-fuchsia-500/25 bg-[#150d28] px-2.5 py-2">
                     <div className="text-[10px] uppercase tracking-wider text-zinc-500">Trail Synergy</div>
-                    <div className="font-semibold text-violet-300 truncate mt-0.5">{activeTrail.synergyTitle}</div>
+                    <div className="font-semibold text-fuchsia-300 truncate mt-0.5">{activeTrail.synergyTitle}</div>
                   </div>
                 </div>
               )}
@@ -472,7 +472,7 @@ export const HangarModal: React.FC<HangarModalProps> = ({
                   {unlockedSkinsCount}/{SHIP_SKINS.length}
                 </span>
               </div>
-              <p className="text-[11px] text-sky-300/95">
+              <p className="text-[11px] text-teal-300/95">
                 {activeSkin.perkTitle} · {activeSkin.perkDescription}
               </p>
             </div>
@@ -502,7 +502,7 @@ export const HangarModal: React.FC<HangarModalProps> = ({
                   {unlockedTrailsCount}/{TRAIL_COLORS.length}
                 </span>
               </div>
-              <p className="text-[11px] text-violet-300/95">
+              <p className="text-[11px] text-fuchsia-300/95">
                 {activeTrail.synergyTitle} · {activeTrail.synergyDescription}
               </p>
             </div>

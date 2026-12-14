@@ -94,18 +94,18 @@ const WAVE_PATTERNS: Record<WavePatternId, WavePatternInfo> = {
 };
 
 const CHAPTER_PALETTES: readonly Omit<ChapterVisualTheme, 'chapter'>[] = [
-  { name: 'Cobalt Sector', bgTintRgba: 'rgba(37, 99, 235, 0.03)', gridRgba: 'rgba(96, 165, 250, 0.05)', frameRgba: 'rgba(96, 165, 250, 0.24)', accentHex: '#60a5fa' },
-  { name: 'Tempest Relay', bgTintRgba: 'rgba(6, 182, 212, 0.035)', gridRgba: 'rgba(34, 211, 238, 0.055)', frameRgba: 'rgba(34, 211, 238, 0.24)', accentHex: '#22d3ee' },
-  { name: 'Glacial Vault', bgTintRgba: 'rgba(56, 189, 248, 0.035)', gridRgba: 'rgba(186, 230, 253, 0.05)', frameRgba: 'rgba(125, 211, 252, 0.25)', accentHex: '#38bdf8' },
+  { name: 'Prism Sector', bgTintRgba: 'rgba(192, 38, 211, 0.04)', gridRgba: 'rgba(232, 121, 249, 0.055)', frameRgba: 'rgba(232, 121, 249, 0.28)', accentHex: '#e879f9' },
+  { name: 'Tempest Relay', bgTintRgba: 'rgba(45, 212, 191, 0.035)', gridRgba: 'rgba(94, 234, 212, 0.055)', frameRgba: 'rgba(45, 212, 191, 0.26)', accentHex: '#2dd4bf' },
+  { name: 'Glacial Vault', bgTintRgba: 'rgba(168, 85, 247, 0.035)', gridRgba: 'rgba(240, 171, 252, 0.05)', frameRgba: 'rgba(192, 132, 252, 0.25)', accentHex: '#c084fc' },
   { name: 'Gravity Well', bgTintRgba: 'rgba(168, 85, 247, 0.04)', gridRgba: 'rgba(192, 132, 252, 0.055)', frameRgba: 'rgba(168, 85, 247, 0.26)', accentHex: '#a855f7' },
   { name: 'Solar Furnace', bgTintRgba: 'rgba(249, 115, 22, 0.035)', gridRgba: 'rgba(251, 146, 60, 0.05)', frameRgba: 'rgba(249, 115, 22, 0.26)', accentHex: '#f97316' },
   { name: 'Chrono Spire', bgTintRgba: 'rgba(16, 185, 129, 0.035)', gridRgba: 'rgba(52, 211, 153, 0.05)', frameRgba: 'rgba(16, 185, 129, 0.25)', accentHex: '#10b981' },
   { name: 'Mirage Rift', bgTintRgba: 'rgba(139, 92, 246, 0.04)', gridRgba: 'rgba(167, 139, 250, 0.055)', frameRgba: 'rgba(139, 92, 246, 0.26)', accentHex: '#8b5cf6' },
-  { name: 'Bastion Grid', bgTintRgba: 'rgba(59, 130, 246, 0.04)', gridRgba: 'rgba(147, 197, 253, 0.055)', frameRgba: 'rgba(59, 130, 246, 0.28)', accentHex: '#3b82f6' },
+  { name: 'Synth Bastion', bgTintRgba: 'rgba(217, 70, 239, 0.04)', gridRgba: 'rgba(240, 171, 252, 0.055)', frameRgba: 'rgba(217, 70, 239, 0.28)', accentHex: '#d946ef' },
   { name: 'Bio-Spire', bgTintRgba: 'rgba(34, 197, 94, 0.035)', gridRgba: 'rgba(134, 239, 172, 0.05)', frameRgba: 'rgba(34, 197, 94, 0.25)', accentHex: '#22c55e' },
   { name: 'Hypernova Core', bgTintRgba: 'rgba(251, 191, 36, 0.035)', gridRgba: 'rgba(253, 224, 71, 0.05)', frameRgba: 'rgba(251, 191, 36, 0.26)', accentHex: '#fbbf24' },
   { name: 'Cyclone Halo', bgTintRgba: 'rgba(232, 121, 249, 0.04)', gridRgba: 'rgba(240, 171, 252, 0.055)', frameRgba: 'rgba(232, 121, 249, 0.26)', accentHex: '#e879f9' },
-  { name: 'Crossfire Matrix', bgTintRgba: 'rgba(37, 99, 235, 0.045)', gridRgba: 'rgba(96, 165, 250, 0.065)', frameRgba: 'rgba(59, 130, 246, 0.3)', accentHex: '#2563eb' },
+  { name: 'Crossfire Matrix', bgTintRgba: 'rgba(168, 85, 247, 0.045)', gridRgba: 'rgba(192, 132, 252, 0.065)', frameRgba: 'rgba(168, 85, 247, 0.3)', accentHex: '#a855f7' },
   { name: 'Prism Sanctum', bgTintRgba: 'rgba(251, 113, 133, 0.035)', gridRgba: 'rgba(103, 232, 249, 0.05)', frameRgba: 'rgba(251, 113, 133, 0.26)', accentHex: '#fb7185' },
   { name: 'Abyssal Trench', bgTintRgba: 'rgba(99, 102, 241, 0.045)', gridRgba: 'rgba(244, 63, 94, 0.05)', frameRgba: 'rgba(99, 102, 241, 0.28)', accentHex: '#6366f1' },
   { name: 'Storm Bastion', bgTintRgba: 'rgba(148, 163, 184, 0.035)', gridRgba: 'rgba(125, 211, 252, 0.055)', frameRgba: 'rgba(125, 211, 252, 0.26)', accentHex: '#7dd3fc' },

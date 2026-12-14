@@ -2,6 +2,7 @@ import { BuildModifiers, TrailColorPreset } from '../customization';
 import { MAGNET_PULL_RADIUS, isBossWave, isHazard, isPowerUp } from '../engine/constants';
 import { Entity, SimulationState } from '../engine/types';
 import { ChapterVisualTheme } from '../pantheon';
+import { GAME_THEME } from '../theme';
 import { PointerReticleState } from './player';
 import { createElementCanvas } from './utils';
 
@@ -51,7 +52,7 @@ const STARFIELD: readonly StarNode[] = Array.from({ length: 68 }, (_, i) => {
   const hash2 = (((i + 17) * 2246822519) >>> 0) / 4294967296;
   const hash3 = (((i + 53) * 3266489917) >>> 0) / 4294967296;
   const layer = i % 3;
-  const tints = ['#e0f2fe', '#c7d2fe', '#bae6fd', '#fde68a', '#f5d0fe'];
+  const tints = GAME_THEME.starfieldTints;
   return {
     u: hash1,
     v: hash2,
@@ -69,7 +70,7 @@ export function getArenaBackdropCache(arenaW: number, arenaH: number): HTMLCanva
   if (!surface) return null;
 
   const { canvas: off, ctx: c } = surface;
-  c.fillStyle = '#090b12';
+  c.fillStyle = GAME_THEME.bgBase;
   c.fillRect(0, 0, arenaW, arenaH);
 
   const coreGlow = c.createRadialGradient(
@@ -78,15 +79,15 @@ export function getArenaBackdropCache(arenaW: number, arenaH: number): HTMLCanva
     24,
     arenaW * 0.5,
     arenaH * 0.5,
-    Math.max(arenaW, arenaH) * 0.6
+    Math.max(arenaW, arenaH) * 0.62
   );
-  coreGlow.addColorStop(0, 'rgba(30, 58, 138, 0.14)');
-  coreGlow.addColorStop(0.55, 'rgba(15, 23, 42, 0.08)');
-  coreGlow.addColorStop(1, 'rgba(9, 9, 11, 0)');
+  coreGlow.addColorStop(0, GAME_THEME.arenaCorePrimaryRgba);
+  coreGlow.addColorStop(0.55, GAME_THEME.arenaCoreSecondaryRgba);
+  coreGlow.addColorStop(1, 'rgba(8, 5, 18, 0)');
   c.fillStyle = coreGlow;
   c.fillRect(0, 0, arenaW, arenaH);
 
-  c.strokeStyle = 'rgba(255, 255, 255, 0.036)';
+  c.strokeStyle = GAME_THEME.arenaGridLineRgba;
   c.lineWidth = 1;
   c.beginPath();
   for (let x = 64; x < arenaW; x += 64) {
@@ -99,7 +100,7 @@ export function getArenaBackdropCache(arenaW: number, arenaH: number): HTMLCanva
   }
   c.stroke();
 
-  c.fillStyle = 'rgba(148, 163, 184, 0.19)';
+  c.fillStyle = GAME_THEME.arenaGridNodeRgba;
   for (let x = 64; x < arenaW; x += 128) {
     for (let y = 64; y < arenaH; y += 128) {
       c.fillRect(x - 1, y - 1, 2, 2);
@@ -114,8 +115,8 @@ export function getArenaBackdropCache(arenaW: number, arenaH: number): HTMLCanva
     arenaH / 2,
     Math.max(arenaW, arenaH) * 0.68
   );
-  vig.addColorStop(0, 'rgba(9, 9, 11, 0)');
-  vig.addColorStop(1, 'rgba(5, 7, 13, 0.55)');
+  vig.addColorStop(0, 'rgba(8, 5, 18, 0)');
+  vig.addColorStop(1, GAME_THEME.arenaVignetteRgba);
   c.fillStyle = vig;
   c.fillRect(0, 0, arenaW, arenaH);
 
@@ -242,22 +243,22 @@ export function drawPulseZone(ctx: CanvasRenderingContext2D, sim: SimulationStat
   ctx.beginPath();
   ctx.arc(0, 0, z.r, 0, Math.PI * 2);
   ctx.fillStyle = inside
-    ? `rgba(56, 189, 248, ${(0.14 + z.charge * 0.18) * fade})`
-    : `rgba(56, 189, 248, ${0.06 * fade})`;
+    ? `rgba(45, 212, 191, ${(0.14 + z.charge * 0.18) * fade})`
+    : `rgba(45, 212, 191, ${0.06 * fade})`;
   ctx.fill();
 
   if (inside) {
     const sonar = (time * 1.35) % 1;
     ctx.beginPath();
     ctx.arc(0, 0, z.r * (0.25 + sonar * 0.72), 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(186, 230, 253, ${(1 - sonar) * 0.45 * fade})`;
+    ctx.strokeStyle = `rgba(153, 246, 228, ${(1 - sonar) * 0.45 * fade})`;
     ctx.lineWidth = 2;
     ctx.stroke();
   }
 
   ctx.beginPath();
   ctx.arc(0, 0, z.r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lifeRatio);
-  ctx.strokeStyle = `rgba(125, 211, 252, ${0.56 * fade})`;
+  ctx.strokeStyle = `rgba(94, 234, 212, ${0.56 * fade})`;
   ctx.lineWidth = 2;
   ctx.setLineDash([8, 6]);
   ctx.stroke();
@@ -267,11 +268,11 @@ export function drawPulseZone(ctx: CanvasRenderingContext2D, sim: SimulationStat
   ctx.rotate(time * (inside ? 1.8 : 0.5));
   ctx.beginPath();
   ctx.arc(0, 0, z.r * 0.78, 0, Math.PI * 2);
-  ctx.strokeStyle = `rgba(148, 163, 184, ${0.24 * fade})`;
+  ctx.strokeStyle = `rgba(192, 132, 252, ${0.24 * fade})`;
   ctx.lineWidth = 1.25;
   ctx.stroke();
 
-  ctx.strokeStyle = `rgba(125, 211, 252, ${(inside ? 0.65 : 0.3) * fade})`;
+  ctx.strokeStyle = `rgba(94, 234, 212, ${(inside ? 0.65 : 0.3) * fade})`;
   ctx.lineWidth = 1.6;
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2;
@@ -285,7 +286,7 @@ export function drawPulseZone(ctx: CanvasRenderingContext2D, sim: SimulationStat
   if (z.charge > 0.005) {
     ctx.beginPath();
     ctx.arc(0, 0, z.r - 4, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * z.charge);
-    ctx.strokeStyle = inside ? '#7dd3fc' : '#38bdf8';
+    ctx.strokeStyle = inside ? GAME_THEME.safeBright : GAME_THEME.safePrimary;
     ctx.lineWidth = 4.5;
     ctx.lineCap = 'round';
     ctx.stroke();
@@ -295,11 +296,11 @@ export function drawPulseZone(ctx: CanvasRenderingContext2D, sim: SimulationStat
   ctx.textBaseline = 'middle';
   ctx.font = '700 12px "JetBrains Mono", monospace';
   const label = z.charge > 0.02 ? `${Math.round(z.charge * 100)}%` : 'PULSE ZONE';
-  ctx.fillStyle = `rgba(9, 9, 11, ${0.72 * fade})`;
+  ctx.fillStyle = `rgba(8, 5, 18, ${0.72 * fade})`;
   ctx.fillText(label, 1, 1);
   ctx.fillStyle = inside
-    ? `rgba(224, 242, 254, ${0.98 * fade})`
-    : `rgba(125, 211, 252, ${0.8 * fade})`;
+    ? `rgba(204, 251, 241, ${0.98 * fade})`
+    : `rgba(94, 234, 212, ${0.82 * fade})`;
   ctx.fillText(label, 0, 0);
 
   ctx.restore();
@@ -346,7 +347,7 @@ export function drawMagnetTethers(
   const isPowerMagnet = sim.activePowerUps.magnetTimer > 0;
   const range = isPowerMagnet ? MAGNET_PULL_RADIUS : mods.passiveMagnetRadius;
   ctx.save();
-  ctx.strokeStyle = isPowerMagnet ? 'rgba(251, 191, 36, 0.36)' : 'rgba(56, 189, 248, 0.26)';
+  ctx.strokeStyle = isPowerMagnet ? 'rgba(251, 191, 36, 0.36)' : 'rgba(45, 212, 191, 0.28)';
   ctx.lineWidth = isPowerMagnet ? 1.8 : 1.25;
   ctx.setLineDash([7, 7]);
   ctx.lineDashOffset = time * 85;
@@ -435,7 +436,7 @@ export function drawFirstRunCue(ctx: CanvasRenderingContext2D, sim: SimulationSt
   const pulsePhase = (time * 1.4) % 1;
   ctx.beginPath();
   ctx.arc(p.x, p.y, p.r + 18 + pulsePhase * 22, 0, Math.PI * 2);
-  ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - pulsePhase) * 0.65})`;
+  ctx.strokeStyle = `rgba(45, 212, 191, ${(1 - pulsePhase) * 0.65})`;
   ctx.lineWidth = 2;
   ctx.stroke();
 
@@ -454,13 +455,13 @@ export function drawFirstRunCue(ctx: CanvasRenderingContext2D, sim: SimulationSt
     ctx.lineTo(-2, 0);
     ctx.lineTo(-5, 7);
     ctx.closePath();
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = GAME_THEME.safePrimary;
     ctx.fill();
     ctx.restore();
 
     ctx.beginPath();
     ctx.arc(nearestOrb.x, nearestOrb.y, nearestOrb.r + 9 + Math.sin(time * 8) * 3, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(125, 211, 252, 0.72)';
+    ctx.strokeStyle = 'rgba(94, 234, 212, 0.72)';
     ctx.lineWidth = 2;
     ctx.setLineDash([5, 5]);
     ctx.stroke();
@@ -534,7 +535,7 @@ export function drawEdgeIndicators(ctx: CanvasRenderingContext2D, sim: Simulatio
               ? '#e879f9'
               : e.kind === 'powerup_magnet'
                 ? '#fbbf24'
-                : '#7dd3fc';
+                : GAME_THEME.safeMid;
       ctx.save();
       ctx.translate(ix, iy);
       ctx.beginPath();
@@ -561,7 +562,7 @@ export function drawArenaFrame(
   chapterTheme: ChapterVisualTheme
 ): void {
   const { arenaW, arenaH } = sim;
-  ctx.fillStyle = 'rgba(9, 9, 11, 0.8)';
+  ctx.fillStyle = GAME_THEME.arenaBezelRgba;
   ctx.fillRect(0, 0, arenaW, 12);
   ctx.fillRect(0, arenaH - 12, arenaW, 12);
   ctx.fillRect(0, 12, 12, arenaH - 24);
@@ -570,7 +571,7 @@ export function drawArenaFrame(
   const slowMoActive = sim.activePowerUps.slowMoTimer > 0 && sim.phase === 'playing';
   const dashActive = sim.player.dashTimer > 0 && sim.phase === 'playing';
   ctx.strokeStyle = slowMoActive
-    ? `rgba(34, 211, 238, ${0.52 * Math.min(1, sim.activePowerUps.slowMoTimer / 0.8)})`
+    ? `rgba(${GAME_THEME.slowMoBorderRgb}, ${0.55 * Math.min(1, sim.activePowerUps.slowMoTimer / 0.8)})`
     : dashActive
       ? `rgba(${trailPreset.dashRgb[0]}, ${trailPreset.dashRgb[1]}, ${trailPreset.dashRgb[2]}, 0.55)`
       : chapterTheme.frameRgba;
@@ -653,8 +654,8 @@ export function drawWaveBanner(ctx: CanvasRenderingContext2D, sim: SimulationSta
   const slideY = (1 - enterProgress) * -14;
   const titleSize = arenaW < 1000 ? 26 : 32;
   const bannerY = Math.round(arenaH * 0.16 + slideY);
-  const titleColor = isBossWave(sim.wave) ? sim.boss.accentHex : '#e0f2fe';
-  const subColor = isBossWave(sim.wave) ? sim.boss.secondaryHex : '#7dd3fc';
+  const titleColor = isBossWave(sim.wave) ? sim.boss.accentHex : GAME_THEME.bannerTitleHex;
+  const subColor = isBossWave(sim.wave) ? sim.boss.secondaryHex : GAME_THEME.bannerSubHex;
 
   ctx.save();
   ctx.globalAlpha = alpha * 0.96;
