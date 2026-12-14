@@ -1,0 +1,85 @@
+import React from 'react';
+import { ShipSkinPreset } from '../../game/customization';
+import { ShipSpriteIcon } from '../ShipSpriteIcon';
+import { CheckIcon, LockIcon } from './HangarIcons';
+
+interface HullCardProps {
+  skin: ShipSkinPreset;
+  unlocked: boolean;
+  equipped: boolean;
+  previewing: boolean;
+  onSelect: () => void;
+}
+
+export const HullCard: React.FC<HullCardProps> = ({
+  skin,
+  unlocked,
+  equipped,
+  previewing,
+  onSelect,
+}) => {
+  return (
+    <button
+      type="button"
+      data-testid={`skin-option-${skin.id}`}
+      aria-pressed={equipped}
+      onClick={(e) => {
+        e.currentTarget.blur();
+        onSelect();
+      }}
+      style={
+        equipped || previewing
+          ? {
+              boxShadow: `inset 0 1px 0 rgba(255,255,255,0.1), 0 0 24px -6px ${skin.accent}55`,
+            }
+          : {
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)',
+            }
+      }
+      className={`group relative flex flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border px-2.5 py-2 min-h-[86px] text-center transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-blue-400 cursor-pointer ${
+        equipped
+          ? 'border-sky-400/90 bg-gradient-to-b from-[#17233a] to-[#101828] text-white'
+          : previewing
+            ? 'border-violet-400/90 bg-gradient-to-b from-[#211c3a] to-[#141224] text-white'
+            : 'border-zinc-800/90 bg-gradient-to-b from-[#161a28] to-[#111420] text-zinc-300 hover:border-zinc-600 hover:from-[#1a1f30] hover:text-white'
+      }`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-2 h-10 w-10 rounded-full blur-xl transition-opacity duration-150 opacity-22 group-hover:opacity-45"
+        style={{ backgroundColor: skin.accent }}
+      />
+
+      {equipped && (
+        <span aria-hidden="true" className="absolute top-2 right-2 text-sky-400">
+          <CheckIcon className="h-3.5 w-3.5" />
+        </span>
+      )}
+      {!unlocked && (
+        <span
+          aria-label={`Locked, ${skin.price} shards`}
+          className="absolute top-2 right-2 text-amber-300/90"
+        >
+          <LockIcon className="h-3 w-3" />
+        </span>
+      )}
+
+      <ShipSpriteIcon
+        skinId={skin.id}
+        size={36}
+        className="relative z-10 transition-transform duration-150 group-hover:scale-105"
+      />
+      <span className="relative z-10 text-xs font-bold leading-tight">
+        {skin.name}
+      </span>
+      <span className="relative z-10 text-[10px] text-sky-300/95 leading-tight">
+        {skin.perkTitle}
+      </span>
+      {!unlocked && (
+        <span className="relative z-10 text-[10px] font-mono text-amber-300/95 tabular-nums leading-tight">
+          {skin.price} Shards
+        </span>
+      )}
+    </button>
+  );
+};

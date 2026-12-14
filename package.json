@@ -1,0 +1,33 @@
+{
+  "name": "neon-pulse",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "build:crazygames": "node scripts/build-platform.mjs crazygames dist-crazygames",
+    "build:poki": "node scripts/build-platform.mjs poki dist-poki",
+    "build:adsense": "node scripts/build-platform.mjs adsense dist-adsense",
+    "preview": "vite preview",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "clean": "node -e \"const fs=require('node:fs');for(const p of ['dist','dist-crazygames','dist-poki','dist-adsense','server.js'])fs.rmSync(p,{recursive:true,force:true})\"",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

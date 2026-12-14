@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" style="background-color: #09090b">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Neon Pulse — HTML5 Arcade Game</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='%230d1326' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpolygon points='32,16 48,32 32,48 16,32' fill='%232563EB' stroke='%2393c5fd' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <style>
+      html,
+      body,
+      #root {
+        background-color: #09090b;
+        color: #f4f4f5;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        font-family: "Outfit", system-ui, -apple-system, sans-serif;
+      }
+      .np-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 50% 46%, rgba(30, 58, 138, 0.24) 0%, rgba(9, 9, 11, 0) 64%),
+          #09090b;
+        opacity: 1;
+        transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity;
+      }
+      .np-boot-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 320px;
+        transform: scale(1);
+        transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+      .np-boot--fading {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .np-boot--fading .np-boot-inner {
+        transform: scale(1.015);
+      }
+      .np-boot-logo {
+        width: 100%;
+        max-width: 280px;
+        height: auto;
+        margin-bottom: 22px;
+        filter: drop-shadow(0 6px 22px rgba(37, 99, 235, 0.28));
+      }
+      .np-boot-track {
+        width: 100%;
+        max-width: 224px;
+        height: 6px;
+        border-radius: 9999px;
+        background: #18181b;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+      .np-boot-bar {
+        width: 100%;
+        height: 100%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #2563eb, #38bdf8, #93c5fd);
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+        transform-origin: left center;
+        transform: scaleX(0);
+        will-change: transform;
+      }
+      .np-boot-status {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #a1a1aa;
+        font-variant-numeric: tabular-nums;
+      }
+      .np-boot-pct {
+        min-width: 3.4ch;
+        text-align: right;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+        font-weight: 600;
+        color: #7dd3fc;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .np-boot,
+        .np-boot-inner {
+          transition: none;
+        }
+      }
+    </style>
+    <meta
+      name="description"
+      content="Dodge 6 hostile classes, collect Neon Shards, battle 20 Overlord bosses every 5th wave, and upgrade your starfighter in Neon Pulse."
+    />
+    <meta property="og:title" content="Neon Pulse — HTML5 Arcade Game" />
+    <meta
+      property="og:description"
+      content="Dodge 6 hostile classes, collect Neon Shards, battle 20 Overlord bosses every 5th wave, and upgrade your starfighter in Neon Pulse."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- PLATFORM_SDK_SCRIPT -->
+  </head>
+  <body
+    class="bg-[#09090b] text-zinc-100 antialiased selection:bg-blue-600/40"
+    style="background-color: #09090b; color: #f4f4f5"
+    data-state="title"
+  >
+    <div id="root" style="background-color: #09090b"></div>
+    <div
+      id="np-boot"
+      class="np-boot"
+      data-testid="loading-overlay"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Neon Pulse (0%)"
+    >
+      <div class="np-boot-inner">
+        <svg viewBox="0 0 460 116" class="np-boot-logo" aria-hidden="true">
+          <g transform="translate(46, 58)">
+            <polygon points="0,-32 32,0 0,32 -32,0" fill="#0d1326" stroke="#38bdf8" stroke-width="2.5" />
+            <polygon points="0,-21 21,0 0,21 -21,0" fill="#2563EB" stroke="#93c5fd" stroke-width="2" />
+            <polygon points="8,0 -5,-7 -2,0 -5,7" fill="#eff6ff" />
+            <circle cx="-38" cy="0" r="2.5" fill="#f43f5e" />
+            <circle cx="38" cy="0" r="2.5" fill="#38bdf8" />
+          </g>
+          <text x="100" y="63" fill="#ffffff" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="52" letter-spacing="3">NEON</text>
+          <text x="258" y="63" fill="#60a5fa" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="52" letter-spacing="3">PULSE</text>
+          <line x1="100" y1="80" x2="294" y2="80" stroke="#2563EB" stroke-width="2.5" />
+          <line x1="304" y1="80" x2="364" y2="80" stroke="#38bdf8" stroke-width="2.5" />
+          <line x1="374" y1="80" x2="418" y2="80" stroke="#f43f5e" stroke-width="2.5" />
+        </svg>
+        <div
+          id="np-boot-track"
+          class="np-boot-track"
+          role="progressbar"
+          aria-valuenow="0"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div id="np-boot-bar" class="np-boot-bar" data-testid="loading-progress-fill"></div>
+        </div>
+        <div class="np-boot-status">
+          <span>Loading</span>
+          <span aria-hidden="true">·</span>
+          <span id="np-boot-pct" class="np-boot-pct" data-testid="loading-percent">0%</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById('np-boot');
+        var bar = document.getElementById('np-boot-bar');
+        var track = document.getElementById('np-boot-track');
+        var pctEl = document.getElementById('np-boot-pct');
+        if (!el) return;
+
+        var autostart = new URLSearchParams(window.location.search).get('autostart') === '1';
+        if (autostart) {
+          el.remove();
+          window.__npBoot = {
+            isActive: function () { return false; },
+            setProgress: function () {},
+            complete: function () {},
+          };
+          return;
+        }
+
+        var displayed = 0;
+        var target = 28;
+        var lastShownInt = -1;
+        var active = true;
+        var completionRequested = false;
+        var fadeStarted = false;
+        var rafId = 0;
+        var lastTick = performance.now();
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function renderValue(value) {
+          var clamped = Math.max(0, Math.min(100, value));
+          if (bar) bar.style.transform = 'scaleX(' + (clamped / 100).toFixed(4) + ')';
+          var rounded = Math.round(clamped);
+          if (rounded !== lastShownInt) {
+            lastShownInt = rounded;
+            if (track) track.setAttribute('aria-valuenow', String(rounded));
+            if (pctEl) pctEl.textContent = rounded + '%';
+            el.setAttribute('aria-label', 'Loading Neon Pulse (' + rounded + '%)');
+          }
+        }
+
+        function removeOverlay() {
+          active = false;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }
+
+        function beginFadeOut() {
+          if (fadeStarted) return;
+          fadeStarted = true;
+          active = false;
+          if (reduced || document.hidden) {
+            removeOverlay();
+            return;
+          }
+          window.setTimeout(function () {
+            el.classList.add('np-boot--fading');
+            el.addEventListener('transitionend', removeOverlay, { once: true });
+            window.setTimeout(removeOverlay, 360);
+          }, 110);
+        }
+
+        function tick(now) {
+          var dt = Math.min(0.05, Math.max(0.001, (now - lastTick) / 1000));
+          lastTick = now;
+
+          if (!completionRequested && target < 38) {
+            target = Math.min(38, target + dt * 14);
+          }
+
+          if (displayed < target) {
+            var rate = completionRequested
+              ? Math.max(115, (100 - displayed) * 7.5)
+              : Math.max(18, (target - displayed) * 6.5);
+            displayed = Math.min(target, displayed + rate * dt);
+            renderValue(displayed);
+          }
+
+          if (completionRequested && displayed >= 99.95) {
+            displayed = 100;
+            renderValue(100);
+            rafId = 0;
+            beginFadeOut();
+            return;
+          }
+
+          rafId = requestAnimationFrame(tick);
+        }
+
+        if (reduced) {
+          renderValue(28);
+        } else {
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function complete(immediate) {
+          if (immediate) {
+            completionRequested = true;
+            displayed = 100;
+            target = 100;
+            renderValue(100);
+            removeOverlay();
+            return;
+          }
+          if (completionRequested) return;
+          completionRequested = true;
+          target = 100;
+          if (reduced || document.hidden) {
+            displayed = 100;
+            renderValue(100);
+            beginFadeOut();
+          } else if (!rafId) {
+            lastTick = performance.now();
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        window.addEventListener(
+          'error',
+          function () {
+            complete(true);
+          },
+          { once: true }
+        );
+
+        window.__npBoot = {
+          isActive: function () {
+            return active && Boolean(el.parentNode);
+          },
+          setProgress: function (pct) {
+            if (completionRequested) return;
+            var clamped = Math.max(target, Math.min(98, pct));
+            target = clamped;
+            if (reduced) {
+              displayed = clamped;
+              renderValue(clamped);
+            }
+          },
+          complete: complete,
+        };
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

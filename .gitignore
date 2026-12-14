@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+dist-crazygames/
+dist-poki/
+dist-adsense/
+coverage/
+.vite/
+.aistudio/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,5 @@
+{
+  "name": "Neon Pulse",
+  "description": "A fast-paced 16:9 HTML5 Canvas arcade dodge-and-collect game pre-wired for CrazyGames SDK v3, Poki, and Google AdSense H5 Games Ads with Web Audio synth SFX and safe local storage.",
+  "requestFramePermissions": []
+}
